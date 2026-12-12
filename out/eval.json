@@ -1,14 +1,15 @@
 {
-  "note": "SYNTHETIC DATA. Held-out seeds with milder calamities than training.",
+  "note": "SYNTHETIC DATA. Train seeds 0-5; threshold tuned on validation seeds 50-53; test seeds 100-105 with milder calamities.",
+  "tuned_threshold": 0.8,
   "cluster_days": 12960,
   "calamity_cluster_days": 409,
   "non_calamity_cluster_days": 12551,
   "learned": {
-    "precision": 0.83,
-    "recall": 0.966,
-    "false_alarms": 81,
-    "tp": 395,
-    "fn": 14
+    "precision": 0.885,
+    "recall": 0.88,
+    "false_alarms": 47,
+    "tp": 360,
+    "fn": 49
   },
   "rule_on_forecast_residuals": {
     "precision": 0.836,
@@ -26,19 +27,19 @@
   },
   "false_alarms_by_confuser": {
     "festival": {
-      "learned": 1,
+      "learned": 0,
       "rule": 0,
       "naive": 0,
       "days": 114
     },
     "bandh": {
-      "learned": 6,
+      "learned": 4,
       "rule": 1,
       "naive": 1,
       "days": 93
     },
     "outage": {
-      "learned": 73,
+      "learned": 42,
       "rule": 68,
       "naive": 46,
       "days": 81
@@ -57,68 +58,155 @@
     }
   },
   "learned_without_public_alert_feed": {
-    "precision": 0.837,
-    "recall": 0.954,
-    "false_alarms": 76,
-    "tp": 390,
-    "fn": 19
+    "precision": 0.91,
+    "recall": 0.787,
+    "false_alarms": 32,
+    "tp": 322,
+    "fn": 87
   },
-  "false_alarm_ratio_naive_over_learned": 0.58,
+  "false_alarm_ratio_naive_over_learned": 1.0,
   "per_seed": [
     {
       "seed": 100,
-      "precision": 0.813,
-      "recall": 0.984,
-      "false_alarms": 14,
-      "tp": 61,
-      "fn": 1
+      "precision": 0.836,
+      "recall": 0.823,
+      "false_alarms": 10,
+      "tp": 51,
+      "fn": 11
     },
     {
       "seed": 101,
-      "precision": 0.777,
-      "recall": 0.973,
-      "false_alarms": 21,
-      "tp": 73,
-      "fn": 2
+      "precision": 0.853,
+      "recall": 0.853,
+      "false_alarms": 11,
+      "tp": 64,
+      "fn": 11
     },
     {
       "seed": 102,
-      "precision": 0.877,
-      "recall": 0.934,
-      "false_alarms": 8,
-      "tp": 57,
-      "fn": 4
+      "precision": 0.903,
+      "recall": 0.918,
+      "false_alarms": 6,
+      "tp": 56,
+      "fn": 5
     },
     {
       "seed": 103,
-      "precision": 0.865,
-      "recall": 0.985,
-      "false_alarms": 10,
-      "tp": 64,
-      "fn": 1
+      "precision": 0.908,
+      "recall": 0.908,
+      "false_alarms": 6,
+      "tp": 59,
+      "fn": 6
     },
     {
       "seed": 104,
-      "precision": 0.87,
-      "recall": 0.985,
-      "false_alarms": 10,
-      "tp": 67,
-      "fn": 1
+      "precision": 0.939,
+      "recall": 0.912,
+      "false_alarms": 4,
+      "tp": 62,
+      "fn": 6
     },
     {
       "seed": 105,
-      "precision": 0.802,
-      "recall": 0.936,
-      "false_alarms": 18,
-      "tp": 73,
-      "fn": 5
+      "precision": 0.872,
+      "recall": 0.872,
+      "false_alarms": 10,
+      "tp": 68,
+      "fn": 10
     }
   ],
+  "outcomes_contacts": {
+    "learned": {
+      "calamity_contacts": 26802,
+      "calamity_contacts_avoided": 25389,
+      "calamity_avoided_pct": 94.7,
+      "other_contacts": 16774,
+      "other_contacts_wrongly_paused": 3318,
+      "other_wrongly_paused_pct": 19.78,
+      "wrongly_paused_by_class": {
+        "festival": 12,
+        "bandh": 613,
+        "outage": 2460,
+        "device_batch": 76,
+        "normal": 157
+      },
+      "mean_pause_overrun_days": 2.1
+    },
+    "rule": {
+      "calamity_contacts": 26802,
+      "calamity_contacts_avoided": 25371,
+      "calamity_avoided_pct": 94.7,
+      "other_contacts": 16774,
+      "other_contacts_wrongly_paused": 4268,
+      "other_wrongly_paused_pct": 25.44,
+      "wrongly_paused_by_class": {
+        "festival": 12,
+        "bandh": 251,
+        "outage": 3758,
+        "device_batch": 76,
+        "normal": 171
+      },
+      "mean_pause_overrun_days": 2.03
+    },
+    "naive": {
+      "calamity_contacts": 26802,
+      "calamity_contacts_avoided": 24393,
+      "calamity_avoided_pct": 91.0,
+      "other_contacts": 16774,
+      "other_contacts_wrongly_paused": 4220,
+      "other_wrongly_paused_pct": 25.16,
+      "wrongly_paused_by_class": {
+        "festival": 12,
+        "bandh": 251,
+        "outage": 3724,
+        "device_batch": 76,
+        "normal": 157
+      },
+      "mean_pause_overrun_days": 1.89
+    },
+    "no_rahat_baseline": {
+      "calamity_contacts": 26802,
+      "calamity_contacts_avoided": 0,
+      "calamity_avoided_pct": 0.0,
+      "other_contacts": 16774,
+      "other_contacts_wrongly_paused": 0,
+      "other_wrongly_paused_pct": 0.0,
+      "wrongly_paused_by_class": {
+        "festival": 0,
+        "bandh": 0,
+        "outage": 0,
+        "device_batch": 0,
+        "normal": 0
+      },
+      "mean_pause_overrun_days": 0.0
+    }
+  },
+  "event_level_detection": {
+    "learned": {
+      "calamity_events": 121,
+      "detected": 117,
+      "detection_rate": 0.967,
+      "mean_first_detection_delay_days": 0.15
+    },
+    "rule": {
+      "calamity_events": 121,
+      "detected": 114,
+      "detection_rate": 0.942,
+      "mean_first_detection_delay_days": 0.09
+    },
+    "naive": {
+      "calamity_events": 121,
+      "detected": 107,
+      "detection_rate": 0.884,
+      "mean_first_detection_delay_days": 0.0
+    }
+  },
+  "outcomes_note": "Synthetic proxy: a merchant is 'contacted' on a day its payments fall below 50% of its own expectation. Pause lasts until payments >= 80% of expectation on 2 consecutive days (14-day cap).",
   "events_seed100": {
     "calamity_events": 18,
-    "detected": 18,
-    "mean_delay_days": 0.0
+    "detected": 17,
+    "mean_delay_days": 0.18
   },
   "assumed_declaration_lag_days": 7,
-  "lead_time_days_vs_declaration": 7.0
+  "lead_time_days_vs_declaration": 6.82
 }

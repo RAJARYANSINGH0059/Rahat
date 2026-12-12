@@ -1,60 +1,94 @@
-# Rahat — credit that shows up when the shop goes dark
+# Rahat: credit that shows up when the shop goes dark
 
 > **All data in this repo is synthetic.** Paytm's real Soundbox heartbeat and UPI telemetry is internal.
-> Rahat is a *method* designed to run on that telemetry; the numbers below say nothing about real-world accuracy.
+> Rahat is a *method* built to run on that telemetry. Nothing below says anything about real-world accuracy.
 
-Rahat is a local-shock detector plus a lender-owned relief workflow for micro-merchant lending.
-It detects when a cluster of merchants has gone dark (flood, cyclone), separates that from look-alikes
-(festival, bandh, power/telecom outage, device-batch fault), and prepares an evidence pack, an
-eligible-borrower list and relief actions — with a named human approving every money move.
+**The problem in one line:** to a lender's system, a flooded shop and a defaulter look identical.
+After the 2018 Kerala floods (27,000 microfinance loans, 9 districts) collection efficiency fell from 96% to 60% in a month and
+0-day delinquency (PAR 0) jumped from 0.20% to 23%, yet PAR 30 was unaffected and collections recovered the next month
+(Northern Arc data, World Bank blog). After Cyclone Fani (2019): 97% to 90%, back to normal in about two months. The damage is a brief, loud spike,
+and it lands exactly when recovery contacts run. Value is therefore **not** "preventing defaults" (most borrowers repay anyway)
+but not treating a flood as a default: fewer wrongful contacts, kept relationships, faster restart.
+
+Rahat detects when a cluster of merchants has gone dark, separates it from look-alikes (festival, bandh, outage, device-batch fault),
+and runs five stages: **Detect → Attribute → Relieve → Recover → Measure**, with a named human approving every money move.
 
 ## What it does and does not claim
-- It **never declares a calamity**. Under RBI's NBFC calamity framework (Chapter VI-A, effective 1 Jul 2026, as read from
-  public summaries — verify against the RBI text) relief starts from a Central/State Government declaration.
-  Rahat helps identify eligible borrowers fast inside the 45-day invoke / 135-day implement windows.
-- **Mode A, early warning (no declaration):** contact pause + voluntary fee-only relief. No claim of legal entitlement.
-- **Mode B, after a declaration:** restructure offers for borrowers that are *Standard* and not >30 days past due.
+- It **never declares a calamity**. Under RBI's NBFC calamity framework (Chapter VI-A, effective 1 Jul 2026, read from public summaries; verify against the RBI text),
+  relief starts from a Central/State Government declaration. Eligible accounts are Standard and not in default more than 30 days; invoke within 45 days, implement within 135.
+- **Mode A (early warning, no declaration):** contact pause and voluntary fee-only relief. No claim of legal entitlement.
+- **Mode B (after a declaration):** restructure offers for eligible borrowers.
+- **Recover:** restart-credit offers only after payments are back at >= 80% of expectation for 2 days; always human-approved and voluntary.
 - No insurance payout and no parametric trigger.
 
 ## Layout
 ```
-rahat/simulate.py   synthetic cluster/merchant telemetry (flood, cyclone, festival, bandh, outage, device batch)
+rahat/simulate.py   synthetic telemetry (flood, cyclone, festival, bandh, outage, device batch)
 rahat/detector.py   per-merchant seasonal forecast -> cluster features -> learned classifier (+ no-AI baselines)
-rahat/policy.py     lender-owned policy, Chapter VI-A eligibility, approval queue (money moves need approver+role)
-rahat/evaluate.py   held-out evaluation (different seeds, milder calamities than training)
-build_demo.py       builds out/demo.json and dashboard/index.html
-dashboard/index.html  self-contained demo (open in a browser; add ?auto=1 for autoplay)
-tests/              pytest
+rahat/policy.py     lender-owned policy, Chapter VI-A eligibility, approval queue, recovery offers
+rahat/outcomes.py   contacts avoided vs wrongly paused (synthetic proxy)
+rahat/evaluate.py   train seeds 0-5, threshold tuned on validation seeds 50-53, test seeds 100-105 (milder calamities)
+rahat/voice.py      Sarvam Bulbul TTS hook with offline replay cache (NOT tested live)
+rahat/api.py        FastAPI: /detect /plan /approve /windows
+build_demo.py       builds dashboard/index.html;  scripts/preflight.py checks everything before a demo
+tests/              46 tests
 ```
 
 ## Run
 ```bash
-pip install numpy pytest
-python -m rahat.evaluate      # writes out/eval.json
-python build_demo.py          # builds dashboard/index.html
-python -m pytest -q tests
+pip install -r requirements.txt
+python scripts/preflight.py                   # evaluation + dashboard + tests
+open dashboard/index.html                     # add ?auto=1 for autoplay
+uvicorn rahat.api:app --port 8000             # optional API
+SARVAM_API_KEY=... RAHAT_VOICE_MODE=live python -m rahat.voice   # render Hindi/English audio into dashboard/audio, then python build_demo.py
 ```
 
-## Honest results (synthetic, held-out seeds, 12,960 cluster-days, 409 calamity cluster-days)
+## Honest results (synthetic; 12,960 cluster-days, 409 calamity cluster-days, 121 calamity events)
+**Day-level detection**
+
 | Detector | Precision | Recall | False alarms |
 |---|---|---|---|
 | No AI: raw drop vs yesterday + offline share | 70.1% | 26.9% | 47 |
 | Fixed rule on seasonal-forecast residuals | 83.6% | 87.0% | 70 |
-| Rahat learned detector | 83.0% | 96.6% | 81 |
-| Rahat, public alert feed removed | 83.7% | 95.4% | 76 |
+| Rahat learned detector (threshold 0.8) | 88.5% | 88.0% | 47 |
+| Rahat, public alert feed removed | 91.0% | 78.7% | 32 |
 
-- Removing the forecast+model (no-AI baseline) loses ~70 points of recall: the AI is what makes detection work.
-- The learned classifier adds ~10 points of recall over a fixed rule on the same forecast residuals, at similar precision and slightly more false alarms.
-- **Power/telecom outages cause 73 of the 81 false alarms.** They look like calamities on day one.
-- The public alert feed (NDMA SACHET/IMD) added **no measurable gain** in this simulation.
-- "Lead time vs declaration" in `out/eval.json` rests on an **assumed** 7-day declaration lag, not a measurement.
+**Event-level detection (was each calamity flagged at least once?):** no-AI 107/121 (88.4%),
+fixed rule 114/121 (94.2%), learned 117/121 (96.7%).
+
+**Recovery contacts (proxy: a merchant is "contacted" on a day its payments are < 50% of its own expectation; pause lasts until recovery, 14-day cap)**
+
+| Driving the pause | Calamity-day contacts avoided | Non-calamity contacts wrongly paused |
+|---|---|---|
+| No AI | 91.0% | 25.16% |
+| Fixed rule | 94.7% | 25.44% |
+| Rahat learned | 94.7% | 19.78% |
+
+What this does and does not show:
+- The no-AI baseline already detects most events (day-level recall is low, but one flagged day starts a pause). The learned model adds about 8 points of event detection and about 4 points of contacts avoided, with fewer false alarms than the fixed rule. That is a modest gain on easy, severe synthetic events.
+- **Outages cause most false alarms** (42 of 47; 2460 of 3318 wrongly paused contacts). Merchants also cannot trade in an outage, so a pause is arguably benign, but it is still a false attribution.
+- Pauses ran ~2.1 days past the real event end.
+- The public alert feed raised recall at this threshold at some cost in precision; the effect depends on the threshold.
+- "Lead time vs declaration" in `out/eval.json` rests on an **assumed** 7-day declaration lag.
 - The generator was written by the author; classes overlap by design but this is not independent ground truth.
 
+## Real vs simulated
+| Part | Status |
+|---|---|
+| Merchant telemetry (payments, Soundbox heartbeat) | **Simulated** |
+| Detector, features, policy engine, approval gate, recovery logic, outcome metric | **Real code**, unit-tested |
+| RBI eligibility (Standard, <= 30 DPD) and 45/135-day windows | Real rule logic, read from public summaries |
+| Lender loan book | **Simulated** (40 synthetic borrowers) |
+| Soundbox voice | **Hook only**: Sarvam TTS client written to the documented API, never run live |
+| Payments, money movement, lender systems | **Not integrated** |
+| Government declarations, public alert feeds (NDMA SACHET, IMD) | Not integrated; alert is a synthetic input |
+
 ## Business-case formula (inputs are variables, none asserted)
-`value/lender/yr = borrowers_in_calamity_prone_districts × P(event per yr) × (default-rate reduction × avg loss per default + collection cost avoided) − platform cost`
+`value per lender per year = borrowers in calamity-prone districts x P(event/yr) x [ wrongful contacts avoided x cost per contact + complaint and penalty exposure avoided + repeat-borrower retention uplift x margin + default-rate reduction x avg loss ] - platform cost`.
+Public data suggests the last term is small (most borrowers repay within weeks), so lead with the other three.
 
 ## Limits
-Synthetic data; US patent landscape (e.g. US11842407, card-transaction zone drop with automatic payout) is avoided by
-not offering parametric payouts; relief decisions belong to lenders; DPDP consent and data-sharing terms are open items.
+Synthetic data; a US patent family (e.g. US11842407, card-transaction zone drop with automatic payout) is avoided by offering no parametric payout;
+relief decisions belong to lenders; DPDP consent and data-sharing terms are open items; the problem has not yet been validated with Patna merchants or lenders.
 
 MIT licensed.

@@ -84,7 +84,20 @@ class ShockModel:
     def proba(self, X):
         return 1 / (1 + np.exp(-self._norm(_design(X)) @ self.w))
 
-    def flag(self, X, t=0.6):
+    def tune_threshold(self, X, y, grid=None):
+        """Pick the decision threshold maximising F1 on VALIDATION data (never the test set)."""
+        grid = np.linspace(0.3, 0.95, 27) if grid is None else grid
+        p = self.proba(X); best, bt = -1, 0.6
+        for t in grid:
+            f = (p > t)
+            tp = int((f & (y == 1)).sum()); fp = int((f & (y == 0)).sum()); fn = int((~f & (y == 1)).sum())
+            f1 = 2 * tp / max(2 * tp + fp + fn, 1)
+            if f1 > best: best, bt = f1, float(t)
+        self.t = bt
+        return bt
+
+    def flag(self, X, t=None):
+        t = getattr(self, "t", 0.6) if t is None else t
         return (self.proba(X) > t).astype(int)
 
     def explain(self, x):

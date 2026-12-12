@@ -97,3 +97,11 @@ def release(action: Action):
         raise PermissionError("money move released without approval")
     action.status = "executed" if action.status != "skipped" else action.status
     return action
+
+
+def plan_recovery(borrowers, policy: LenderPolicy):
+    """Recover stage: once payments have recovered, propose restarting small credit for ELIGIBLE borrowers.
+    Always a money move -> pending human approval."""
+    return [Action(b.merchant_id, "restart_microcredit_offer", True,
+                   "Payments recovered toward baseline; offer small restart credit (voluntary)")
+            for b in borrowers if eligible(b)]

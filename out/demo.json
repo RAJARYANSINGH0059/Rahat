@@ -1,42 +1,1525 @@
 {
  "synthetic": true,
- "event": {
-  "kind": "cyclone",
-  "cluster": 14,
-  "start": 36,
-  "dur": 3,
-  "drop": 0.5551102603229896,
-  "off": 0.5780102482266205,
-  "surge": 0.11865276361049437,
-  "alert": false
+ "scenarios": {
+  "calamity": {
+   "kind": "cyclone",
+   "cluster": 14,
+   "day": 36,
+   "dur": 3,
+   "probability": 0.865,
+   "flagged": true,
+   "threshold": 0.8,
+   "explanation": [
+    [
+     "calamity_pattern",
+     3.978135369903656
+    ],
+    [
+     "local",
+     3.209965428990511
+    ],
+    [
+     "drop",
+     1.7349974985554353
+    ]
+   ],
+   "features": {
+    "drop": 0.762,
+    "offline": 0.48,
+    "local": 0.787,
+    "surge": 0.15,
+    "alert": 0.0,
+    "offline_paying": 0.0,
+    "persist": -0.15
+   },
+   "cluster_series": [
+    {
+     "day": 30,
+     "drop": -0.017,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.017
+    },
+    {
+     "day": 31,
+     "drop": -0.035,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.035
+    },
+    {
+     "day": 32,
+     "drop": -0.09,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.09
+    },
+    {
+     "day": 33,
+     "drop": -0.071,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.071
+    },
+    {
+     "day": 34,
+     "drop": -0.07,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.07
+    },
+    {
+     "day": 35,
+     "drop": -0.15,
+     "offline": 0.0,
+     "prob": 0.003,
+     "ratio": 1.15
+    },
+    {
+     "day": 36,
+     "drop": 0.762,
+     "offline": 0.48,
+     "prob": 0.865,
+     "ratio": 0.238
+    },
+    {
+     "day": 37,
+     "drop": 0.807,
+     "offline": 0.51,
+     "prob": 0.951,
+     "ratio": 0.193
+    },
+    {
+     "day": 38,
+     "drop": 0.914,
+     "offline": 0.65,
+     "prob": 0.931,
+     "ratio": 0.086
+    },
+    {
+     "day": 39,
+     "drop": -0.064,
+     "offline": 0.0,
+     "prob": 0.035,
+     "ratio": 1.064
+    },
+    {
+     "day": 40,
+     "drop": -0.02,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.02
+    },
+    {
+     "day": 41,
+     "drop": 0.023,
+     "offline": 0.0,
+     "prob": 0.009,
+     "ratio": 0.977
+    },
+    {
+     "day": 42,
+     "drop": -0.025,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.025
+    },
+    {
+     "day": 43,
+     "drop": -0.121,
+     "offline": 0.0,
+     "prob": 0.003,
+     "ratio": 1.121
+    },
+    {
+     "day": 44,
+     "drop": -0.111,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.111
+    },
+    {
+     "day": 45,
+     "drop": -0.146,
+     "offline": 0.0,
+     "prob": 0.003,
+     "ratio": 1.146
+    },
+    {
+     "day": 46,
+     "drop": 0.012,
+     "offline": 0.0,
+     "prob": 0.009,
+     "ratio": 0.988
+    },
+    {
+     "day": 47,
+     "drop": -0.04,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.04
+    },
+    {
+     "day": 48,
+     "drop": -0.025,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.025
+    },
+    {
+     "day": 49,
+     "drop": -0.039,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.039
+    },
+    {
+     "day": 50,
+     "drop": -0.104,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.104
+    },
+    {
+     "day": 51,
+     "drop": -0.08,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.08
+    }
+   ],
+   "grid": [
+    {
+     "cluster": 0,
+     "prob": 0.005
+    },
+    {
+     "cluster": 1,
+     "prob": 0.004
+    },
+    {
+     "cluster": 2,
+     "prob": 0.006
+    },
+    {
+     "cluster": 3,
+     "prob": 0.005
+    },
+    {
+     "cluster": 4,
+     "prob": 0.007
+    },
+    {
+     "cluster": 5,
+     "prob": 0.007
+    },
+    {
+     "cluster": 6,
+     "prob": 0.007
+    },
+    {
+     "cluster": 7,
+     "prob": 0.005
+    },
+    {
+     "cluster": 8,
+     "prob": 0.006
+    },
+    {
+     "cluster": 9,
+     "prob": 0.006
+    },
+    {
+     "cluster": 10,
+     "prob": 0.007
+    },
+    {
+     "cluster": 11,
+     "prob": 0.006
+    },
+    {
+     "cluster": 12,
+     "prob": 0.007
+    },
+    {
+     "cluster": 13,
+     "prob": 0.006
+    },
+    {
+     "cluster": 14,
+     "prob": 0.865
+    },
+    {
+     "cluster": 15,
+     "prob": 0.006
+    },
+    {
+     "cluster": 16,
+     "prob": 0.004
+    },
+    {
+     "cluster": 17,
+     "prob": 0.054
+    },
+    {
+     "cluster": 18,
+     "prob": 0.007
+    },
+    {
+     "cluster": 19,
+     "prob": 0.005
+    },
+    {
+     "cluster": 20,
+     "prob": 0.006
+    },
+    {
+     "cluster": 21,
+     "prob": 0.007
+    },
+    {
+     "cluster": 22,
+     "prob": 0.007
+    },
+    {
+     "cluster": 23,
+     "prob": 0.005
+    }
+   ]
+  },
+  "festival": {
+   "kind": "festival",
+   "cluster": 22,
+   "day": 41,
+   "dur": 2,
+   "probability": 0.005,
+   "flagged": false,
+   "threshold": 0.8,
+   "explanation": [
+    [
+     "off_paying",
+     -1.4672997981848515
+    ],
+    [
+     "local",
+     0.79409007800622
+    ],
+    [
+     "drop",
+     0.38203515930471116
+    ]
+   ],
+   "features": {
+    "drop": 0.178,
+    "offline": 0.03,
+    "local": 0.208,
+    "surge": 0.011,
+    "alert": 0.0,
+    "offline_paying": 1.0,
+    "persist": -0.011
+   },
+   "cluster_series": [
+    {
+     "day": 30,
+     "drop": -0.02,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.02
+    },
+    {
+     "day": 31,
+     "drop": -0.056,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.056
+    },
+    {
+     "day": 32,
+     "drop": -0.044,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.044
+    },
+    {
+     "day": 33,
+     "drop": -0.071,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.071
+    },
+    {
+     "day": 34,
+     "drop": -0.065,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.065
+    },
+    {
+     "day": 35,
+     "drop": -0.022,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.022
+    },
+    {
+     "day": 36,
+     "drop": 0.0,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.0
+    },
+    {
+     "day": 37,
+     "drop": 0.008,
+     "offline": 0.0,
+     "prob": 0.008,
+     "ratio": 0.992
+    },
+    {
+     "day": 38,
+     "drop": -0.035,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.035
+    },
+    {
+     "day": 39,
+     "drop": 0.004,
+     "offline": 0.0,
+     "prob": 0.008,
+     "ratio": 0.996
+    },
+    {
+     "day": 40,
+     "drop": -0.011,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.011
+    },
+    {
+     "day": 41,
+     "drop": 0.178,
+     "offline": 0.03,
+     "prob": 0.005,
+     "ratio": 0.822
+    },
+    {
+     "day": 42,
+     "drop": 0.152,
+     "offline": 0.07,
+     "prob": 0.006,
+     "ratio": 0.848
+    },
+    {
+     "day": 43,
+     "drop": -0.01,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.01
+    },
+    {
+     "day": 44,
+     "drop": -0.014,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.014
+    },
+    {
+     "day": 45,
+     "drop": -0.011,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.011
+    },
+    {
+     "day": 46,
+     "drop": -0.062,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.062
+    },
+    {
+     "day": 47,
+     "drop": 0.002,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 0.998
+    },
+    {
+     "day": 48,
+     "drop": -0.073,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.073
+    },
+    {
+     "day": 49,
+     "drop": -0.093,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.093
+    },
+    {
+     "day": 50,
+     "drop": -0.037,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.037
+    },
+    {
+     "day": 51,
+     "drop": -0.051,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.051
+    },
+    {
+     "day": 52,
+     "drop": 0.0,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.0
+    },
+    {
+     "day": 53,
+     "drop": 0.0,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.0
+    },
+    {
+     "day": 54,
+     "drop": 0.022,
+     "offline": 0.0,
+     "prob": 0.008,
+     "ratio": 0.978
+    },
+    {
+     "day": 55,
+     "drop": -0.025,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.025
+    },
+    {
+     "day": 56,
+     "drop": -0.072,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.072
+    }
+   ],
+   "grid": [
+    {
+     "cluster": 0,
+     "prob": 0.006
+    },
+    {
+     "cluster": 1,
+     "prob": 0.007
+    },
+    {
+     "cluster": 2,
+     "prob": 0.006
+    },
+    {
+     "cluster": 3,
+     "prob": 0.008
+    },
+    {
+     "cluster": 4,
+     "prob": 0.001
+    },
+    {
+     "cluster": 5,
+     "prob": 0.006
+    },
+    {
+     "cluster": 6,
+     "prob": 0.005
+    },
+    {
+     "cluster": 7,
+     "prob": 0.007
+    },
+    {
+     "cluster": 8,
+     "prob": 0.006
+    },
+    {
+     "cluster": 9,
+     "prob": 0.006
+    },
+    {
+     "cluster": 10,
+     "prob": 0.005
+    },
+    {
+     "cluster": 11,
+     "prob": 0.007
+    },
+    {
+     "cluster": 12,
+     "prob": 0.006
+    },
+    {
+     "cluster": 13,
+     "prob": 0.008
+    },
+    {
+     "cluster": 14,
+     "prob": 0.009
+    },
+    {
+     "cluster": 15,
+     "prob": 0.007
+    },
+    {
+     "cluster": 16,
+     "prob": 0.006
+    },
+    {
+     "cluster": 17,
+     "prob": 0.006
+    },
+    {
+     "cluster": 18,
+     "prob": 0.005
+    },
+    {
+     "cluster": 19,
+     "prob": 0.005
+    },
+    {
+     "cluster": 20,
+     "prob": 0.007
+    },
+    {
+     "cluster": 21,
+     "prob": 0.006
+    },
+    {
+     "cluster": 22,
+     "prob": 0.005
+    },
+    {
+     "cluster": 23,
+     "prob": 0.007
+    }
+   ]
+  },
+  "bandh": {
+   "kind": "bandh",
+   "cluster": 11,
+   "day": 37,
+   "dur": 2,
+   "probability": 0.197,
+   "flagged": false,
+   "threshold": 0.8,
+   "explanation": [
+    [
+     "local",
+     2.4711681374261847
+    ],
+    [
+     "drop",
+     1.3188326247482947
+    ],
+    [
+     "calamity_pattern",
+     -0.15296526514988065
+    ]
+   ],
+   "features": {
+    "drop": 0.583,
+    "offline": 0.07,
+    "local": 0.61,
+    "surge": 0.019,
+    "alert": 0.0,
+    "offline_paying": 0.0,
+    "persist": -0.019
+   },
+   "cluster_series": [
+    {
+     "day": 30,
+     "drop": 0.006,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 0.994
+    },
+    {
+     "day": 31,
+     "drop": -0.039,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.039
+    },
+    {
+     "day": 32,
+     "drop": -0.004,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.004
+    },
+    {
+     "day": 33,
+     "drop": -0.04,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.04
+    },
+    {
+     "day": 34,
+     "drop": -0.055,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.055
+    },
+    {
+     "day": 35,
+     "drop": -0.022,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.022
+    },
+    {
+     "day": 36,
+     "drop": -0.019,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.019
+    },
+    {
+     "day": 37,
+     "drop": 0.583,
+     "offline": 0.07,
+     "prob": 0.197,
+     "ratio": 0.417
+    },
+    {
+     "day": 38,
+     "drop": 0.556,
+     "offline": 0.08,
+     "prob": 0.276,
+     "ratio": 0.444
+    },
+    {
+     "day": 39,
+     "drop": -0.054,
+     "offline": 0.0,
+     "prob": 0.009,
+     "ratio": 1.054
+    },
+    {
+     "day": 40,
+     "drop": 0.0,
+     "offline": 0.0,
+     "prob": 0.008,
+     "ratio": 1.0
+    },
+    {
+     "day": 41,
+     "drop": -0.014,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.014
+    },
+    {
+     "day": 42,
+     "drop": -0.057,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.057
+    },
+    {
+     "day": 43,
+     "drop": -0.027,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.027
+    },
+    {
+     "day": 44,
+     "drop": -0.107,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.107
+    },
+    {
+     "day": 45,
+     "drop": -0.103,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.103
+    },
+    {
+     "day": 46,
+     "drop": 0.0,
+     "offline": 0.0,
+     "prob": 0.008,
+     "ratio": 1.0
+    },
+    {
+     "day": 47,
+     "drop": 0.009,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 0.991
+    },
+    {
+     "day": 48,
+     "drop": -0.004,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.004
+    },
+    {
+     "day": 49,
+     "drop": -0.042,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.042
+    },
+    {
+     "day": 50,
+     "drop": -0.03,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.03
+    },
+    {
+     "day": 51,
+     "drop": -0.14,
+     "offline": 0.0,
+     "prob": 0.003,
+     "ratio": 1.14
+    },
+    {
+     "day": 52,
+     "drop": -0.064,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.064
+    }
+   ],
+   "grid": [
+    {
+     "cluster": 0,
+     "prob": 0.006
+    },
+    {
+     "cluster": 1,
+     "prob": 0.005
+    },
+    {
+     "cluster": 2,
+     "prob": 0.006
+    },
+    {
+     "cluster": 3,
+     "prob": 0.007
+    },
+    {
+     "cluster": 4,
+     "prob": 0.005
+    },
+    {
+     "cluster": 5,
+     "prob": 0.007
+    },
+    {
+     "cluster": 6,
+     "prob": 0.005
+    },
+    {
+     "cluster": 7,
+     "prob": 0.006
+    },
+    {
+     "cluster": 8,
+     "prob": 0.006
+    },
+    {
+     "cluster": 9,
+     "prob": 0.008
+    },
+    {
+     "cluster": 10,
+     "prob": 0.004
+    },
+    {
+     "cluster": 11,
+     "prob": 0.197
+    },
+    {
+     "cluster": 12,
+     "prob": 0.007
+    },
+    {
+     "cluster": 13,
+     "prob": 0.009
+    },
+    {
+     "cluster": 14,
+     "prob": 0.951
+    },
+    {
+     "cluster": 15,
+     "prob": 0.005
+    },
+    {
+     "cluster": 16,
+     "prob": 0.007
+    },
+    {
+     "cluster": 17,
+     "prob": 0.008
+    },
+    {
+     "cluster": 18,
+     "prob": 0.006
+    },
+    {
+     "cluster": 19,
+     "prob": 0.006
+    },
+    {
+     "cluster": 20,
+     "prob": 0.007
+    },
+    {
+     "cluster": 21,
+     "prob": 0.005
+    },
+    {
+     "cluster": 22,
+     "prob": 0.008
+    },
+    {
+     "cluster": 23,
+     "prob": 0.005
+    }
+   ]
+  },
+  "outage": {
+   "kind": "outage",
+   "cluster": 16,
+   "day": 38,
+   "dur": 2,
+   "probability": 0.07,
+   "flagged": false,
+   "threshold": 0.8,
+   "explanation": [
+    [
+     "local",
+     1.78059749492355
+    ],
+    [
+     "drop",
+     0.9394638318575843
+    ],
+    [
+     "drop*off",
+     -0.21118103563527243
+    ]
+   ],
+   "features": {
+    "drop": 0.419,
+    "offline": 0.14,
+    "local": 0.444,
+    "surge": 0.023,
+    "alert": 0.0,
+    "offline_paying": 0.0,
+    "persist": -0.023
+   },
+   "cluster_series": [
+    {
+     "day": 30,
+     "drop": 0.0,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.0
+    },
+    {
+     "day": 31,
+     "drop": -0.038,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.038
+    },
+    {
+     "day": 32,
+     "drop": 0.008,
+     "offline": 0.0,
+     "prob": 0.008,
+     "ratio": 0.992
+    },
+    {
+     "day": 33,
+     "drop": -0.013,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.013
+    },
+    {
+     "day": 34,
+     "drop": -0.019,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.019
+    },
+    {
+     "day": 35,
+     "drop": -0.057,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.057
+    },
+    {
+     "day": 36,
+     "drop": -0.087,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.087
+    },
+    {
+     "day": 37,
+     "drop": -0.023,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.023
+    },
+    {
+     "day": 38,
+     "drop": 0.419,
+     "offline": 0.14,
+     "prob": 0.07,
+     "ratio": 0.581
+    },
+    {
+     "day": 39,
+     "drop": 0.453,
+     "offline": 0.2,
+     "prob": 0.861,
+     "ratio": 0.547
+    },
+    {
+     "day": 40,
+     "drop": -0.022,
+     "offline": 0.0,
+     "prob": 0.009,
+     "ratio": 1.022
+    },
+    {
+     "day": 41,
+     "drop": -0.027,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.027
+    },
+    {
+     "day": 42,
+     "drop": -0.05,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.05
+    },
+    {
+     "day": 43,
+     "drop": 0.0,
+     "offline": 0.0,
+     "prob": 0.008,
+     "ratio": 1.0
+    },
+    {
+     "day": 44,
+     "drop": -0.083,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.083
+    },
+    {
+     "day": 45,
+     "drop": -0.121,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.121
+    },
+    {
+     "day": 46,
+     "drop": -0.161,
+     "offline": 0.0,
+     "prob": 0.003,
+     "ratio": 1.161
+    },
+    {
+     "day": 47,
+     "drop": 0.532,
+     "offline": 0.46,
+     "prob": 0.984,
+     "ratio": 0.468
+    },
+    {
+     "day": 48,
+     "drop": 0.72,
+     "offline": 0.51,
+     "prob": 0.989,
+     "ratio": 0.28
+    },
+    {
+     "day": 49,
+     "drop": 0.553,
+     "offline": 0.46,
+     "prob": 0.994,
+     "ratio": 0.447
+    },
+    {
+     "day": 50,
+     "drop": 0.831,
+     "offline": 0.64,
+     "prob": 0.982,
+     "ratio": 0.169
+    },
+    {
+     "day": 51,
+     "drop": -0.032,
+     "offline": 0.0,
+     "prob": 0.028,
+     "ratio": 1.032
+    },
+    {
+     "day": 52,
+     "drop": -0.085,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.085
+    },
+    {
+     "day": 53,
+     "drop": -0.092,
+     "offline": 0.0,
+     "prob": 0.004,
+     "ratio": 1.092
+    }
+   ],
+   "grid": [
+    {
+     "cluster": 0,
+     "prob": 0.007
+    },
+    {
+     "cluster": 1,
+     "prob": 0.006
+    },
+    {
+     "cluster": 2,
+     "prob": 0.006
+    },
+    {
+     "cluster": 3,
+     "prob": 0.005
+    },
+    {
+     "cluster": 4,
+     "prob": 0.006
+    },
+    {
+     "cluster": 5,
+     "prob": 0.007
+    },
+    {
+     "cluster": 6,
+     "prob": 0.006
+    },
+    {
+     "cluster": 7,
+     "prob": 0.006
+    },
+    {
+     "cluster": 8,
+     "prob": 0.005
+    },
+    {
+     "cluster": 9,
+     "prob": 0.006
+    },
+    {
+     "cluster": 10,
+     "prob": 0.007
+    },
+    {
+     "cluster": 11,
+     "prob": 0.276
+    },
+    {
+     "cluster": 12,
+     "prob": 0.006
+    },
+    {
+     "cluster": 13,
+     "prob": 0.006
+    },
+    {
+     "cluster": 14,
+     "prob": 0.931
+    },
+    {
+     "cluster": 15,
+     "prob": 0.005
+    },
+    {
+     "cluster": 16,
+     "prob": 0.07
+    },
+    {
+     "cluster": 17,
+     "prob": 0.007
+    },
+    {
+     "cluster": 18,
+     "prob": 0.006
+    },
+    {
+     "cluster": 19,
+     "prob": 0.007
+    },
+    {
+     "cluster": 20,
+     "prob": 0.008
+    },
+    {
+     "cluster": 21,
+     "prob": 0.006
+    },
+    {
+     "cluster": 22,
+     "prob": 0.006
+    },
+    {
+     "cluster": 23,
+     "prob": 0.005
+    }
+   ]
+  },
+  "device_batch": {
+   "kind": "device_batch",
+   "cluster": 4,
+   "day": 40,
+   "dur": 2,
+   "probability": 0.002,
+   "flagged": false,
+   "threshold": 0.8,
+   "explanation": [
+    [
+     "off_paying",
+     -1.4189555460738859
+    ],
+    [
+     "calamity_pattern",
+     -0.15296526514988065
+    ],
+    [
+     "local",
+     0.10142979880890285
+    ]
+   ],
+   "features": {
+    "drop": 0.0,
+    "offline": 0.31,
+    "local": 0.042,
+    "surge": 0.049,
+    "alert": 0.0,
+    "offline_paying": 0.968,
+    "persist": -0.049
+   },
+   "cluster_series": [
+    {
+     "day": 30,
+     "drop": -0.035,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.035
+    },
+    {
+     "day": 31,
+     "drop": -0.071,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.071
+    },
+    {
+     "day": 32,
+     "drop": 0.002,
+     "offline": 0.0,
+     "prob": 0.008,
+     "ratio": 0.998
+    },
+    {
+     "day": 33,
+     "drop": -0.042,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.042
+    },
+    {
+     "day": 34,
+     "drop": 0.006,
+     "offline": 0.0,
+     "prob": 0.008,
+     "ratio": 0.994
+    },
+    {
+     "day": 35,
+     "drop": -0.051,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.051
+    },
+    {
+     "day": 36,
+     "drop": -0.003,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.003
+    },
+    {
+     "day": 37,
+     "drop": -0.044,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.044
+    },
+    {
+     "day": 38,
+     "drop": -0.033,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.033
+    },
+    {
+     "day": 39,
+     "drop": -0.049,
+     "offline": 0.0,
+     "prob": 0.006,
+     "ratio": 1.049
+    },
+    {
+     "day": 40,
+     "drop": 0.0,
+     "offline": 0.31,
+     "prob": 0.002,
+     "ratio": 1.0
+    },
+    {
+     "day": 41,
+     "drop": -0.028,
+     "offline": 0.32,
+     "prob": 0.001,
+     "ratio": 1.028
+    },
+    {
+     "day": 42,
+     "drop": 0.005,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 0.995
+    },
+    {
+     "day": 43,
+     "drop": -0.067,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.067
+    },
+    {
+     "day": 44,
+     "drop": 0.029,
+     "offline": 0.0,
+     "prob": 0.009,
+     "ratio": 0.971
+    },
+    {
+     "day": 45,
+     "drop": 0.403,
+     "offline": 0.0,
+     "prob": 0.093,
+     "ratio": 0.597
+    },
+    {
+     "day": 46,
+     "drop": 0.35,
+     "offline": 0.0,
+     "prob": 0.08,
+     "ratio": 0.65
+    },
+    {
+     "day": 47,
+     "drop": -0.015,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.015
+    },
+    {
+     "day": 48,
+     "drop": -0.009,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.009
+    },
+    {
+     "day": 49,
+     "drop": -0.013,
+     "offline": 0.0,
+     "prob": 0.007,
+     "ratio": 1.013
+    },
+    {
+     "day": 50,
+     "drop": 0.218,
+     "offline": 0.3,
+     "prob": 0.973,
+     "ratio": 0.782
+    },
+    {
+     "day": 51,
+     "drop": -0.043,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.043
+    },
+    {
+     "day": 52,
+     "drop": -0.068,
+     "offline": 0.0,
+     "prob": 0.005,
+     "ratio": 1.068
+    },
+    {
+     "day": 53,
+     "drop": -0.128,
+     "offline": 0.0,
+     "prob": 0.003,
+     "ratio": 1.128
+    },
+    {
+     "day": 54,
+     "drop": -0.271,
+     "offline": 0.0,
+     "prob": 0.001,
+     "ratio": 1.271
+    },
+    {
+     "day": 55,
+     "drop": 0.407,
+     "offline": 0.22,
+     "prob": 0.992,
+     "ratio": 0.593
+    }
+   ],
+   "grid": [
+    {
+     "cluster": 0,
+     "prob": 0.006
+    },
+    {
+     "cluster": 1,
+     "prob": 0.006
+    },
+    {
+     "cluster": 2,
+     "prob": 0.006
+    },
+    {
+     "cluster": 3,
+     "prob": 0.004
+    },
+    {
+     "cluster": 4,
+     "prob": 0.002
+    },
+    {
+     "cluster": 5,
+     "prob": 0.005
+    },
+    {
+     "cluster": 6,
+     "prob": 0.006
+    },
+    {
+     "cluster": 7,
+     "prob": 0.008
+    },
+    {
+     "cluster": 8,
+     "prob": 0.006
+    },
+    {
+     "cluster": 9,
+     "prob": 0.009
+    },
+    {
+     "cluster": 10,
+     "prob": 0.006
+    },
+    {
+     "cluster": 11,
+     "prob": 0.008
+    },
+    {
+     "cluster": 12,
+     "prob": 0.005
+    },
+    {
+     "cluster": 13,
+     "prob": 0.164
+    },
+    {
+     "cluster": 14,
+     "prob": 0.007
+    },
+    {
+     "cluster": 15,
+     "prob": 0.006
+    },
+    {
+     "cluster": 16,
+     "prob": 0.009
+    },
+    {
+     "cluster": 17,
+     "prob": 0.005
+    },
+    {
+     "cluster": 18,
+     "prob": 0.006
+    },
+    {
+     "cluster": 19,
+     "prob": 0.006
+    },
+    {
+     "cluster": 20,
+     "prob": 0.005
+    },
+    {
+     "cluster": 21,
+     "prob": 0.006
+    },
+    {
+     "cluster": 22,
+     "prob": 0.007
+    },
+    {
+     "cluster": 23,
+     "prob": 0.006
+    }
+   ]
+  }
  },
- "cluster": 14,
  "merchant": 1,
+ "cluster": 14,
  "day": 36,
- "probability": 0.865,
- "explanation": [
-  [
-   "calamity_pattern",
-   3.978135369903656
-  ],
-  [
-   "local",
-   3.209965428990511
-  ],
-  [
-   "drop",
-   1.7349974985554353
-  ]
- ],
- "features": {
-  "drop": 0.762,
-  "offline": 0.48,
-  "local": 0.787,
-  "surge": 0.15,
-  "alert": 0.0,
-  "offline_paying": 0.0,
-  "persist": -0.15
- },
+ "recovery_day": 40,
  "series": [
   {
    "day": 30,
@@ -157,265 +1640,36 @@
    "actual": 72,
    "expected": 54.5,
    "offline": false
-  }
- ],
- "cluster_series": [
-  {
-   "day": 30,
-   "drop": -0.017,
-   "offline": 0.0,
-   "prob": 0.007
   },
   {
-   "day": 31,
-   "drop": -0.035,
-   "offline": 0.0,
-   "prob": 0.006
+   "day": 50,
+   "actual": 63,
+   "expected": 56.0,
+   "offline": false
   },
   {
-   "day": 32,
-   "drop": -0.09,
-   "offline": 0.0,
-   "prob": 0.004
-  },
-  {
-   "day": 33,
-   "drop": -0.071,
-   "offline": 0.0,
-   "prob": 0.005
-  },
-  {
-   "day": 34,
-   "drop": -0.07,
-   "offline": 0.0,
-   "prob": 0.005
-  },
-  {
-   "day": 35,
-   "drop": -0.15,
-   "offline": 0.0,
-   "prob": 0.003
-  },
-  {
-   "day": 36,
-   "drop": 0.762,
-   "offline": 0.48,
-   "prob": 0.865
-  },
-  {
-   "day": 37,
-   "drop": 0.807,
-   "offline": 0.51,
-   "prob": 0.951
-  },
-  {
-   "day": 38,
-   "drop": 0.914,
-   "offline": 0.65,
-   "prob": 0.931
-  },
-  {
-   "day": 39,
-   "drop": -0.064,
-   "offline": 0.0,
-   "prob": 0.035
-  },
-  {
-   "day": 40,
-   "drop": -0.02,
-   "offline": 0.0,
-   "prob": 0.007
-  },
-  {
-   "day": 41,
-   "drop": 0.023,
-   "offline": 0.0,
-   "prob": 0.009
-  },
-  {
-   "day": 42,
-   "drop": -0.025,
-   "offline": 0.0,
-   "prob": 0.006
-  },
-  {
-   "day": 43,
-   "drop": -0.121,
-   "offline": 0.0,
-   "prob": 0.003
-  },
-  {
-   "day": 44,
-   "drop": -0.111,
-   "offline": 0.0,
-   "prob": 0.004
-  },
-  {
-   "day": 45,
-   "drop": -0.146,
-   "offline": 0.0,
-   "prob": 0.003
-  },
-  {
-   "day": 46,
-   "drop": 0.012,
-   "offline": 0.0,
-   "prob": 0.009
-  },
-  {
-   "day": 47,
-   "drop": -0.04,
-   "offline": 0.0,
-   "prob": 0.005
-  },
-  {
-   "day": 48,
-   "drop": -0.025,
-   "offline": 0.0,
-   "prob": 0.006
-  },
-  {
-   "day": 49,
-   "drop": -0.039,
-   "offline": 0.0,
-   "prob": 0.006
-  }
- ],
- "grid": [
-  {
-   "cluster": 0,
-   "prob": 0.005,
-   "truth": "normal"
-  },
-  {
-   "cluster": 1,
-   "prob": 0.004,
-   "truth": "normal"
-  },
-  {
-   "cluster": 2,
-   "prob": 0.006,
-   "truth": "normal"
-  },
-  {
-   "cluster": 3,
-   "prob": 0.005,
-   "truth": "normal"
-  },
-  {
-   "cluster": 4,
-   "prob": 0.007,
-   "truth": "normal"
-  },
-  {
-   "cluster": 5,
-   "prob": 0.007,
-   "truth": "normal"
-  },
-  {
-   "cluster": 6,
-   "prob": 0.007,
-   "truth": "normal"
-  },
-  {
-   "cluster": 7,
-   "prob": 0.005,
-   "truth": "normal"
-  },
-  {
-   "cluster": 8,
-   "prob": 0.006,
-   "truth": "normal"
-  },
-  {
-   "cluster": 9,
-   "prob": 0.006,
-   "truth": "normal"
-  },
-  {
-   "cluster": 10,
-   "prob": 0.007,
-   "truth": "normal"
-  },
-  {
-   "cluster": 11,
-   "prob": 0.006,
-   "truth": "normal"
-  },
-  {
-   "cluster": 12,
-   "prob": 0.007,
-   "truth": "normal"
-  },
-  {
-   "cluster": 13,
-   "prob": 0.006,
-   "truth": "normal"
-  },
-  {
-   "cluster": 14,
-   "prob": 0.865,
-   "truth": "cyclone"
-  },
-  {
-   "cluster": 15,
-   "prob": 0.006,
-   "truth": "normal"
-  },
-  {
-   "cluster": 16,
-   "prob": 0.004,
-   "truth": "normal"
-  },
-  {
-   "cluster": 17,
-   "prob": 0.054,
-   "truth": "bandh"
-  },
-  {
-   "cluster": 18,
-   "prob": 0.007,
-   "truth": "normal"
-  },
-  {
-   "cluster": 19,
-   "prob": 0.005,
-   "truth": "normal"
-  },
-  {
-   "cluster": 20,
-   "prob": 0.006,
-   "truth": "normal"
-  },
-  {
-   "cluster": 21,
-   "prob": 0.007,
-   "truth": "normal"
-  },
-  {
-   "cluster": 22,
-   "prob": 0.007,
-   "truth": "normal"
-  },
-  {
-   "cluster": 23,
-   "prob": 0.005,
-   "truth": "normal"
+   "day": 51,
+   "actual": 48,
+   "expected": 56.0,
+   "offline": false
   }
  ],
  "eligible": 38,
  "total": 40,
  "early": {
-  "pause_collection_contact": 38,
   "fee_waiver_offer": 38,
-  "soundbox_message": 38,
-  "none": 2
+  "none": 2,
+  "pause_collection_contact": 38,
+  "soundbox_message": 38
  },
  "declared": {
+  "none": 2,
   "pause_collection_contact": 38,
   "restructure_offer": 38,
-  "soundbox_message": 38,
-  "none": 2
+  "soundbox_message": 38
+ },
+ "restart": {
+  "restart_microcredit_offer": 38
  },
  "approved": {
   "merchant": "M14-000",
@@ -428,17 +1682,34 @@
   "invoke_by": "2027-01-23",
   "implement_by": "2027-04-23"
  },
+ "audio": {
+  "pause_contact:hi-IN": null,
+  "pause_contact:en-IN": null,
+  "restart_credit:hi-IN": null,
+  "restart_credit:en-IN": null
+ },
+ "messages": {
+  "pause_contact": {
+   "hi-IN": "\u0906\u092a\u0915\u0947 \u0907\u0932\u093e\u0915\u0947 \u092e\u0947\u0902 \u0906\u092a\u0926\u093e \u0915\u093e \u0905\u0938\u0930 \u0926\u093f\u0916\u093e \u0939\u0948\u0964 \u0906\u092a\u0915\u0940 \u0915\u093f\u0938\u094d\u0924 \u092a\u0930 \u0935\u0938\u0942\u0932\u0940 \u0915\u0949\u0932 \u0930\u094b\u0915 \u0926\u0940 \u0917\u0908 \u0939\u0948\u0964 \u0930\u093e\u0939\u0924 \u0915\u0947 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902 \u091c\u0932\u094d\u0926 \u092c\u0924\u093e\u092f\u093e \u091c\u093e\u090f\u0917\u093e\u0964",
+   "en-IN": "We see a disaster impact in your area. Recovery calls on your instalment are paused. We will tell you about relief options soon."
+  },
+  "restart_credit": {
+   "hi-IN": "\u0906\u092a\u0915\u0940 \u0926\u0941\u0915\u093e\u0928 \u0915\u0940 \u092c\u093f\u0915\u094d\u0930\u0940 \u0938\u093e\u092e\u093e\u0928\u094d\u092f \u0939\u094b\u0928\u0947 \u0932\u0917\u0940 \u0939\u0948\u0964 \u091a\u093e\u0939\u0947\u0902 \u0924\u094b \u091b\u094b\u091f\u093e \u0928\u092f\u093e \u0932\u094b\u0928 \u0936\u0941\u0930\u0942 \u0915\u0930\u0928\u0947 \u0915\u093e \u0935\u093f\u0915\u0932\u094d\u092a \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948\u0964 \u092b\u0948\u0938\u0932\u093e \u0906\u092a\u0915\u093e \u0939\u0948\u0964",
+   "en-IN": "Your shop's sales are returning to normal. A small restart loan is available if you want it. The decision is yours."
+  }
+ },
  "eval": {
-  "note": "SYNTHETIC DATA. Held-out seeds with milder calamities than training.",
+  "note": "SYNTHETIC DATA. Train seeds 0-5; threshold tuned on validation seeds 50-53; test seeds 100-105 with milder calamities.",
+  "tuned_threshold": 0.8,
   "cluster_days": 12960,
   "calamity_cluster_days": 409,
   "non_calamity_cluster_days": 12551,
   "learned": {
-   "precision": 0.83,
-   "recall": 0.966,
-   "false_alarms": 81,
-   "tp": 395,
-   "fn": 14
+   "precision": 0.885,
+   "recall": 0.88,
+   "false_alarms": 47,
+   "tp": 360,
+   "fn": 49
   },
   "rule_on_forecast_residuals": {
    "precision": 0.836,
@@ -456,19 +1727,19 @@
   },
   "false_alarms_by_confuser": {
    "festival": {
-    "learned": 1,
+    "learned": 0,
     "rule": 0,
     "naive": 0,
     "days": 114
    },
    "bandh": {
-    "learned": 6,
+    "learned": 4,
     "rule": 1,
     "naive": 1,
     "days": 93
    },
    "outage": {
-    "learned": 73,
+    "learned": 42,
     "rule": 68,
     "naive": 46,
     "days": 81
@@ -487,69 +1758,156 @@
    }
   },
   "learned_without_public_alert_feed": {
-   "precision": 0.837,
-   "recall": 0.954,
-   "false_alarms": 76,
-   "tp": 390,
-   "fn": 19
+   "precision": 0.91,
+   "recall": 0.787,
+   "false_alarms": 32,
+   "tp": 322,
+   "fn": 87
   },
-  "false_alarm_ratio_naive_over_learned": 0.58,
+  "false_alarm_ratio_naive_over_learned": 1.0,
   "per_seed": [
    {
     "seed": 100,
-    "precision": 0.813,
-    "recall": 0.984,
-    "false_alarms": 14,
-    "tp": 61,
-    "fn": 1
+    "precision": 0.836,
+    "recall": 0.823,
+    "false_alarms": 10,
+    "tp": 51,
+    "fn": 11
    },
    {
     "seed": 101,
-    "precision": 0.777,
-    "recall": 0.973,
-    "false_alarms": 21,
-    "tp": 73,
-    "fn": 2
+    "precision": 0.853,
+    "recall": 0.853,
+    "false_alarms": 11,
+    "tp": 64,
+    "fn": 11
    },
    {
     "seed": 102,
-    "precision": 0.877,
-    "recall": 0.934,
-    "false_alarms": 8,
-    "tp": 57,
-    "fn": 4
+    "precision": 0.903,
+    "recall": 0.918,
+    "false_alarms": 6,
+    "tp": 56,
+    "fn": 5
    },
    {
     "seed": 103,
-    "precision": 0.865,
-    "recall": 0.985,
-    "false_alarms": 10,
-    "tp": 64,
-    "fn": 1
+    "precision": 0.908,
+    "recall": 0.908,
+    "false_alarms": 6,
+    "tp": 59,
+    "fn": 6
    },
    {
     "seed": 104,
-    "precision": 0.87,
-    "recall": 0.985,
-    "false_alarms": 10,
-    "tp": 67,
-    "fn": 1
+    "precision": 0.939,
+    "recall": 0.912,
+    "false_alarms": 4,
+    "tp": 62,
+    "fn": 6
    },
    {
     "seed": 105,
-    "precision": 0.802,
-    "recall": 0.936,
-    "false_alarms": 18,
-    "tp": 73,
-    "fn": 5
+    "precision": 0.872,
+    "recall": 0.872,
+    "false_alarms": 10,
+    "tp": 68,
+    "fn": 10
    }
   ],
+  "outcomes_contacts": {
+   "learned": {
+    "calamity_contacts": 26802,
+    "calamity_contacts_avoided": 25389,
+    "calamity_avoided_pct": 94.7,
+    "other_contacts": 16774,
+    "other_contacts_wrongly_paused": 3318,
+    "other_wrongly_paused_pct": 19.78,
+    "wrongly_paused_by_class": {
+     "festival": 12,
+     "bandh": 613,
+     "outage": 2460,
+     "device_batch": 76,
+     "normal": 157
+    },
+    "mean_pause_overrun_days": 2.1
+   },
+   "rule": {
+    "calamity_contacts": 26802,
+    "calamity_contacts_avoided": 25371,
+    "calamity_avoided_pct": 94.7,
+    "other_contacts": 16774,
+    "other_contacts_wrongly_paused": 4268,
+    "other_wrongly_paused_pct": 25.44,
+    "wrongly_paused_by_class": {
+     "festival": 12,
+     "bandh": 251,
+     "outage": 3758,
+     "device_batch": 76,
+     "normal": 171
+    },
+    "mean_pause_overrun_days": 2.03
+   },
+   "naive": {
+    "calamity_contacts": 26802,
+    "calamity_contacts_avoided": 24393,
+    "calamity_avoided_pct": 91.0,
+    "other_contacts": 16774,
+    "other_contacts_wrongly_paused": 4220,
+    "other_wrongly_paused_pct": 25.16,
+    "wrongly_paused_by_class": {
+     "festival": 12,
+     "bandh": 251,
+     "outage": 3724,
+     "device_batch": 76,
+     "normal": 157
+    },
+    "mean_pause_overrun_days": 1.89
+   },
+   "no_rahat_baseline": {
+    "calamity_contacts": 26802,
+    "calamity_contacts_avoided": 0,
+    "calamity_avoided_pct": 0.0,
+    "other_contacts": 16774,
+    "other_contacts_wrongly_paused": 0,
+    "other_wrongly_paused_pct": 0.0,
+    "wrongly_paused_by_class": {
+     "festival": 0,
+     "bandh": 0,
+     "outage": 0,
+     "device_batch": 0,
+     "normal": 0
+    },
+    "mean_pause_overrun_days": 0.0
+   }
+  },
+  "event_level_detection": {
+   "learned": {
+    "calamity_events": 121,
+    "detected": 117,
+    "detection_rate": 0.967,
+    "mean_first_detection_delay_days": 0.15
+   },
+   "rule": {
+    "calamity_events": 121,
+    "detected": 114,
+    "detection_rate": 0.942,
+    "mean_first_detection_delay_days": 0.09
+   },
+   "naive": {
+    "calamity_events": 121,
+    "detected": 107,
+    "detection_rate": 0.884,
+    "mean_first_detection_delay_days": 0.0
+   }
+  },
+  "outcomes_note": "Synthetic proxy: a merchant is 'contacted' on a day its payments fall below 50% of its own expectation. Pause lasts until payments >= 80% of expectation on 2 consecutive days (14-day cap).",
   "events_seed100": {
    "calamity_events": 18,
-   "detected": 18,
-   "mean_delay_days": 0.0
+   "detected": 17,
+   "mean_delay_days": 0.18
   },
   "assumed_declaration_lag_days": 7,
-  "lead_time_days_vs_declaration": 7.0
+  "lead_time_days_vs_declaration": 6.82
  }
 }
