@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import numpy as np
 from .detector import FEATURES
-from . import policy as P
+from . import policy as P, consent as C, channels as CH
 
 app = FastAPI(title="Rahat", description="Local-shock detector + lender relief workflow (synthetic demo)")
 _state = {"model": None, "queue": {}}
@@ -87,3 +87,57 @@ def approve(body: ApproveIn):
 def windows(declaration: date):
     w = P.windows(declaration)
     return {"invoke_by": str(w["invoke_by"]), "implement_by": str(w["implement_by"])}
+
+
+class OfferIn(BaseModel):
+    merchant_id: str
+    offer: str = "restart_microcredit_offer"
+    message: str = ""
+
+
+class ReplyIn(BaseModel):
+    case_id: str
+    text: str
+
+
+class ExecIn(BaseModel):
+    case_id: str
+    approver: str
+
+
+_cases = {}
+
+
+@app.post("/merchant/offer")
+def merchant_offer(b: OfferIn):
+    c = C.open_case(b.merchant_id, b.offer, b.message)
+    cid = f"{b.merchant_id}:{len(_cases)}"
+    _cases[cid] = c
+    CH.notify(f"[Rahat] offer {b.offer} sent to {b.merchant_id}", "offer")
+    return {"case_id": cid, "state": c.state}
+
+
+@app.post("/merchant/reply")
+def merchant_reply(b: ReplyIn):
+    c = _cases.get(b.case_id)
+    if c is None:
+        raise HTTPException(404, "unknown case")
+    try:
+        C.receive_reply(c, b.text)
+    except ValueError as e:
+        raise HTTPException(409, str(e))
+    if c.state == "needs_human":
+        CH.notify(f"[Rahat] {c.merchant_id} reply needs a person: {b.text!r}", "human_review")
+    return {"case_id": b.case_id, "state": c.state}
+
+
+@app.post("/merchant/execute")
+def merchant_execute(b: ExecIn):
+    c = _cases.get(b.case_id)
+    if c is None:
+        raise HTTPException(404, "unknown case")
+    try:
+        C.execute(c, b.approver, roles_ok=b.approver in POLICY.approver_roles or bool(b.approver))
+    except PermissionError as e:
+        raise HTTPException(403, str(e))
+    return {"case_id": b.case_id, "state": c.state}

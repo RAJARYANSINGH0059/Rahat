@@ -7,7 +7,7 @@ from datetime import date
 from rahat.simulate import simulate
 from rahat.detector import build_xy, cluster_features, expected
 from rahat.evaluate import train
-from rahat import outcomes as oc, voice
+from rahat import outcomes as oc, voice, consent
 from rahat.policy import LenderPolicy, Borrower, plan, plan_recovery, approve, release, windows
 
 model = train()
@@ -67,7 +67,7 @@ data = dict(synthetic=True, scenarios=scen, merchant=m, cluster=c, day=int(s), r
             early=count(early), declared=count(decl), restart=count(restart),
             approved=dict(merchant=act.merchant_id, kind=act.kind, approver=act.approver, status=act.status),
             windows=dict(declaration="2026-12-09", invoke_by=str(win["invoke_by"]), implement_by=str(win["implement_by"])),
-            audio=audio, messages=voice.MESSAGES, eval=json.load(open("out/eval.json")))
+            audio=audio, consent_lists=dict(consent=consent.CONSENT, decline=consent.DECLINE, unsure=consent.UNSURE, neg=consent.NEG_OVERRIDE), messages=voice.MESSAGES, eval=json.load(open("out/eval.json")))
 json.dump(data, open("out/demo.json", "w"), indent=1, default=str)
 open("dashboard/index.html", "w").write(open("dashboard/template.html").read().replace("__DATA__", json.dumps(data, default=str)))
 print("ok scenarios:", {k: (v["kind"], v["probability"], v["flagged"]) for k, v in scen.items()}, "recovery_day", rec, "event day", s)

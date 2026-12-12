@@ -8,7 +8,7 @@
 .ban{background:var(--bad);color:#fff;text-align:center;padding:6px 12px;font-weight:600;font-size:13px}
 header{padding:14px 20px 4px}h1{margin:0;font-size:22px}header p{margin:2px 0 0;color:var(--mut)}
 .wrap{padding:12px 20px 80px;max-width:1100px;margin:auto}
-.step{display:none}.step.on{display:block}
+.btn{padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card,#fff);cursor:pointer;font-size:14px}.step{display:none}.step.on{display:block}
 .cap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:10px 14px;margin:10px 0;border-radius:6px;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
@@ -58,16 +58,22 @@ svg text{fill:var(--mut);font-size:11px}
  <div class="card"><h3>English</h3><div class="sound" style="font-size:17px" id="en"></div><p style="color:var(--mut)" id="aunote"></p></div></div>
 </section>
 
-<section class="step" data-t="6. Recover: credit comes back only after sales do">
+<section class="step" data-t="6. The merchant replies: consent, decline, or a human takes over">
+ <div class="grid"><div class="card"><h3>Soundbox offer (voice + text)</h3><div class="sound" id="offerhi"></div><button class="btn" onclick="speak()">&#128266; Play in Hindi (browser voice)</button><p style="color:var(--mut)">Uses the browser's built-in hi-IN voice if installed; otherwise read the text. Sarvam audio is optional.</p>
+ <h3 style="margin-top:14px">Merchant reply (type or tap)</h3><input id="rep" style="width:100%;padding:8px;font-size:16px" placeholder="हाँ / nahi chahiye / kitna lagega?"><div id="chips" style="margin:8px 0"></div></div>
+ <div class="card"><h3>What the system does</h3><div class="big" id="cres">-</div><p id="cwhy" style="color:var(--mut)"></p><p>Rules: no LLM, no invented numbers. Money moves only with <b>consent AND a named approver</b>. A decline is final. Unclear replies go to a person.</p></div></div>
+</section>
+
+<section class="step" data-t="7. Recover: credit comes back only after sales do">
  <div class="grid"><div class="card"><h3>Payments recovered</h3><div class="big" id="recday"></div><div style="color:var(--mut)">Rule: payments at or above 80% of her expectation on 2 consecutive days.</div></div>
  <div class="card"><h3>Restart-credit offers (all need human approval)</h3><table id="restart"></table><p style="color:var(--mut)">Eligible borrowers only; voluntary; the decision stays with the merchant.</p></div></div>
 </section>
 
-<section class="step" data-t="7. Measure: what a lender gains and what it risks">
+<section class="step" data-t="8. Measure: what a lender gains and what it risks">
  <div class="grid"><div class="card" style="grid-column:1/-1"><h3>Recovery contacts, held-out synthetic test (proxy: a merchant is contacted when its payments fall below 50% of its own expectation)</h3><table id="oc"></table><p style="color:var(--mut)" id="ocnote"></p></div></div>
 </section>
 
-<section class="step" data-t="8. Honest numbers (held-out synthetic seeds, milder calamities than training)">
+<section class="step" data-t="9. Honest numbers (held-out synthetic seeds, milder calamities than training)">
  <div class="grid"><div class="card" style="grid-column:1/-1"><h3>Day-level detector comparison</h3><table id="ev"></table></div>
  <div class="card" style="grid-column:1/-1"><h3>Where the false alarms come from</h3><table id="conf"></table><p style="color:var(--mut)" id="limit"></p></div></div>
 </section>
@@ -121,8 +127,20 @@ $('ev').innerHTML=`<tr><th>Detector</th><th>Precision</th><th>Recall</th><th>Fal
 const C=E.false_alarms_by_confuser;
 $('conf').innerHTML=`<tr><th>Look-alike event</th><th>Cluster-days</th><th>Rahat false alarms</th><th>Fixed rule</th></tr>`+Object.entries(C).map(([k,v])=>`<tr><td>${k.replace('_',' ')}</td><td>${v.days}</td><td>${v.learned}</td><td>${v.rule}</td></tr>`).join('');
 $('limit').textContent=`Known limit: outages look like calamities on day one (${C.outage.learned} of ${E.learned.false_alarms} false alarms). Early-warning mode only changes contact, and money moves need a human. The simulator's calamities are severe and easy to see, so real data will be harder. All results are synthetic.`;
+
+const L=D.consent_lists;const nm=t=>(t||'').toLowerCase().replace(/[।,.!]/g,' ').replace(/\s+/g,' ').trim();
+const esc=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const has=(t,ws)=>ws.some(w=>w==='?'?t.includes('?'):new RegExp('(?<![\\w\\u0900-\\u097F])'+esc(w)+'(?![\\w\\u0900-\\u097F])').test(t));
+function classify(raw){const t=nm(raw);if(!t)return'human_review';if((raw||'').includes('?')||has(t,L.unsure))return'human_review';
+ const neg=has(t,L.neg),dec=neg||has(t,L.decline),con=has(t,L.consent.filter(w=>w!=='na'));if(neg)return'decline';if(con&&dec)return'human_review';if(dec)return'decline';if(con)return'consent';return'human_review'}
+const verdict={consent:['Consent recorded','Next: a named approver must still approve before anything executes.'],decline:['Declined - final','Nothing is executed. The decline is logged.'],human_review:['Sent to a person','Unclear reply: a human contacts the merchant. No action taken meanwhile.']};
+function judge(){const v=$('rep').value;const c=classify(v);$('cres').textContent=verdict[c][0];$('cwhy').textContent=verdict[c][1]}
+$('rep').addEventListener('input',judge);
+['हाँ ठीक है','nahi chahiye','kitna lagega?','haan chalega','yes','pata nahi'].forEach(x=>{const b=document.createElement('button');b.className='btn';b.style.margin='2px';b.textContent=x;b.onclick=()=>{$('rep').value=x;judge()};$('chips').appendChild(b)});
+$('offerhi').textContent=D.messages.restart_credit['hi-IN'];
+function speak(){if(!('speechSynthesis'in window)){alert('No browser speech here; read the text.');return}const u=new SpeechSynthesisUtterance(D.messages.restart_credit['hi-IN']);u.lang='hi-IN';speechSynthesis.cancel();speechSynthesis.speak(u)}
 const steps=[...document.querySelectorAll('.step')];let i=0;
-const caps=['A shop that normally trades steadily stops. Her Soundbox goes offline as her payments collapse.','One shop is not a disaster. Rahat checks her cluster against national movement and attributes the cause, with a visible reason. Try the look-alikes.','The lender sees exactly who is eligible under the 30-day rule and what each legal mode allows.','Nothing moves money until a named human approves. Every step is audited.','The merchant is told in her own language that recovery calls are paused.','Credit comes back only after her sales do, and only if she wants it.','We measure what the lender gains and what it risks, against a no-AI baseline.','We show where the detector fails, not only where it works.'];
+const caps=['A shop that normally trades steadily stops. Her Soundbox goes offline as her payments collapse.','One shop is not a disaster. Rahat checks her cluster against national movement and attributes the cause, with a visible reason. Try the look-alikes.','The lender sees exactly who is eligible under the 30-day rule and what each legal mode allows.','Nothing moves money until a named human approves. Every step is audited.','The merchant is told in her own language that recovery calls are paused.','She replies in Hindi, Hinglish or English. Clear yes or no is honoured; anything unclear goes to a person.','Credit comes back only after her sales do, and only if she wants it.','We measure what the lender gains and what it risks, against a no-AI baseline.','We show where the detector fails, not only where it works.'];
 function show(n){i=(n+steps.length)%steps.length;steps.forEach((s,j)=>s.classList.toggle('on',j===i));$('cap').innerHTML=`<b>${steps[i].dataset.t}</b><br>${caps[i]}`;$('pos').textContent=`${i+1}/${steps.length}`}
 $('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
 setScen('calamity');show(0);if(location.search.includes('auto')){const seq=['calamity','festival','bandh','outage'];let n=0;

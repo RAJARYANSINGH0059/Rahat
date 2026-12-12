@@ -31,13 +31,13 @@ rahat/evaluate.py   train seeds 0-5, threshold tuned on validation seeds 50-53, 
 rahat/voice.py      Sarvam Bulbul TTS hook with offline replay cache (NOT tested live)
 rahat/api.py        FastAPI: /detect /plan /approve /windows
 build_demo.py       builds dashboard/index.html;  scripts/preflight.py checks everything before a demo
-tests/              46 tests
+tests/              74 tests
 ```
 
 ## Run
 ```bash
 pip install -r requirements.txt
-python scripts/preflight.py                   # evaluation + dashboard + tests
+python -m rahat.preflight                  # evaluation + dashboard + tests
 open dashboard/index.html                     # add ?auto=1 for autoplay
 uvicorn rahat.api:app --port 8000             # optional API
 SARVAM_API_KEY=... RAHAT_VOICE_MODE=live python -m rahat.voice   # render Hindi/English audio into dashboard/audio, then python build_demo.py
@@ -92,3 +92,10 @@ Synthetic data; a US patent family (e.g. US11842407, card-transaction zone drop 
 relief decisions belong to lenders; DPDP consent and data-sharing terms are open items; the problem has not yet been validated with Patna merchants or lenders.
 
 MIT licensed.
+
+## Merchant consent loop, channels, judge kit
+- `rahat/consent.py`: Hindi / Hinglish / English reply classifier (consent / decline / human review) + state machine. Nothing executes without merchant consent AND a named approver. Unclear replies go to a person. JS copy in the dashboard is parity-tested against Python.
+- `rahat/channels.py`: Telegram / Slack hooks. Default writes `out/outbox.jsonl` only. Live sends only if `TELEGRAM_BOT_TOKEN`+`TELEGRAM_CHAT_ID` or `SLACK_WEBHOOK_URL` are set, to a chat YOU control. Not tested live.
+- Dashboard step 6: Soundbox offer with browser hi-IN speech and a live reply classifier.
+- `JUDGE_PITCH.md` (3-minute script, hard questions, never-claim list), `STATUS.md` (real vs simulated), `PROPOSAL_ONE_PAGE.md`, `CASE_STUDY.md`.
+- `python -m rahat.preflight` runs everything before a demo.
