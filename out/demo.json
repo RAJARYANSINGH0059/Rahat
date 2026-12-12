@@ -1,0 +1,555 @@
+{
+ "synthetic": true,
+ "event": {
+  "kind": "cyclone",
+  "cluster": 14,
+  "start": 36,
+  "dur": 3,
+  "drop": 0.5551102603229896,
+  "off": 0.5780102482266205,
+  "surge": 0.11865276361049437,
+  "alert": false
+ },
+ "cluster": 14,
+ "merchant": 1,
+ "day": 36,
+ "probability": 0.865,
+ "explanation": [
+  [
+   "calamity_pattern",
+   3.978135369903656
+  ],
+  [
+   "local",
+   3.209965428990511
+  ],
+  [
+   "drop",
+   1.7349974985554353
+  ]
+ ],
+ "features": {
+  "drop": 0.762,
+  "offline": 0.48,
+  "local": 0.787,
+  "surge": 0.15,
+  "alert": 0.0,
+  "offline_paying": 0.0,
+  "persist": -0.15
+ },
+ "series": [
+  {
+   "day": 30,
+   "actual": 58,
+   "expected": 51.5,
+   "offline": false
+  },
+  {
+   "day": 31,
+   "actual": 52,
+   "expected": 66.5,
+   "offline": false
+  },
+  {
+   "day": 32,
+   "actual": 77,
+   "expected": 55.5,
+   "offline": false
+  },
+  {
+   "day": 33,
+   "actual": 79,
+   "expected": 66.5,
+   "offline": false
+  },
+  {
+   "day": 34,
+   "actual": 68,
+   "expected": 63.5,
+   "offline": false
+  },
+  {
+   "day": 35,
+   "actual": 63,
+   "expected": 47.5,
+   "offline": false
+  },
+  {
+   "day": 36,
+   "actual": 0,
+   "expected": 55.5,
+   "offline": true
+  },
+  {
+   "day": 37,
+   "actual": 22,
+   "expected": 58.0,
+   "offline": false
+  },
+  {
+   "day": 38,
+   "actual": 22,
+   "expected": 62.0,
+   "offline": false
+  },
+  {
+   "day": 39,
+   "actual": 64,
+   "expected": 66.0,
+   "offline": false
+  },
+  {
+   "day": 40,
+   "actual": 71,
+   "expected": 73.5,
+   "offline": false
+  },
+  {
+   "day": 41,
+   "actual": 67,
+   "expected": 63.5,
+   "offline": false
+  },
+  {
+   "day": 42,
+   "actual": 65,
+   "expected": 54.5,
+   "offline": false
+  },
+  {
+   "day": 43,
+   "actual": 58,
+   "expected": 55.5,
+   "offline": false
+  },
+  {
+   "day": 44,
+   "actual": 54,
+   "expected": 58.0,
+   "offline": false
+  },
+  {
+   "day": 45,
+   "actual": 50,
+   "expected": 56.0,
+   "offline": false
+  },
+  {
+   "day": 46,
+   "actual": 77,
+   "expected": 70.5,
+   "offline": false
+  },
+  {
+   "day": 47,
+   "actual": 58,
+   "expected": 69.5,
+   "offline": false
+  },
+  {
+   "day": 48,
+   "actual": 74,
+   "expected": 63.5,
+   "offline": false
+  },
+  {
+   "day": 49,
+   "actual": 72,
+   "expected": 54.5,
+   "offline": false
+  }
+ ],
+ "cluster_series": [
+  {
+   "day": 30,
+   "drop": -0.017,
+   "offline": 0.0,
+   "prob": 0.007
+  },
+  {
+   "day": 31,
+   "drop": -0.035,
+   "offline": 0.0,
+   "prob": 0.006
+  },
+  {
+   "day": 32,
+   "drop": -0.09,
+   "offline": 0.0,
+   "prob": 0.004
+  },
+  {
+   "day": 33,
+   "drop": -0.071,
+   "offline": 0.0,
+   "prob": 0.005
+  },
+  {
+   "day": 34,
+   "drop": -0.07,
+   "offline": 0.0,
+   "prob": 0.005
+  },
+  {
+   "day": 35,
+   "drop": -0.15,
+   "offline": 0.0,
+   "prob": 0.003
+  },
+  {
+   "day": 36,
+   "drop": 0.762,
+   "offline": 0.48,
+   "prob": 0.865
+  },
+  {
+   "day": 37,
+   "drop": 0.807,
+   "offline": 0.51,
+   "prob": 0.951
+  },
+  {
+   "day": 38,
+   "drop": 0.914,
+   "offline": 0.65,
+   "prob": 0.931
+  },
+  {
+   "day": 39,
+   "drop": -0.064,
+   "offline": 0.0,
+   "prob": 0.035
+  },
+  {
+   "day": 40,
+   "drop": -0.02,
+   "offline": 0.0,
+   "prob": 0.007
+  },
+  {
+   "day": 41,
+   "drop": 0.023,
+   "offline": 0.0,
+   "prob": 0.009
+  },
+  {
+   "day": 42,
+   "drop": -0.025,
+   "offline": 0.0,
+   "prob": 0.006
+  },
+  {
+   "day": 43,
+   "drop": -0.121,
+   "offline": 0.0,
+   "prob": 0.003
+  },
+  {
+   "day": 44,
+   "drop": -0.111,
+   "offline": 0.0,
+   "prob": 0.004
+  },
+  {
+   "day": 45,
+   "drop": -0.146,
+   "offline": 0.0,
+   "prob": 0.003
+  },
+  {
+   "day": 46,
+   "drop": 0.012,
+   "offline": 0.0,
+   "prob": 0.009
+  },
+  {
+   "day": 47,
+   "drop": -0.04,
+   "offline": 0.0,
+   "prob": 0.005
+  },
+  {
+   "day": 48,
+   "drop": -0.025,
+   "offline": 0.0,
+   "prob": 0.006
+  },
+  {
+   "day": 49,
+   "drop": -0.039,
+   "offline": 0.0,
+   "prob": 0.006
+  }
+ ],
+ "grid": [
+  {
+   "cluster": 0,
+   "prob": 0.005,
+   "truth": "normal"
+  },
+  {
+   "cluster": 1,
+   "prob": 0.004,
+   "truth": "normal"
+  },
+  {
+   "cluster": 2,
+   "prob": 0.006,
+   "truth": "normal"
+  },
+  {
+   "cluster": 3,
+   "prob": 0.005,
+   "truth": "normal"
+  },
+  {
+   "cluster": 4,
+   "prob": 0.007,
+   "truth": "normal"
+  },
+  {
+   "cluster": 5,
+   "prob": 0.007,
+   "truth": "normal"
+  },
+  {
+   "cluster": 6,
+   "prob": 0.007,
+   "truth": "normal"
+  },
+  {
+   "cluster": 7,
+   "prob": 0.005,
+   "truth": "normal"
+  },
+  {
+   "cluster": 8,
+   "prob": 0.006,
+   "truth": "normal"
+  },
+  {
+   "cluster": 9,
+   "prob": 0.006,
+   "truth": "normal"
+  },
+  {
+   "cluster": 10,
+   "prob": 0.007,
+   "truth": "normal"
+  },
+  {
+   "cluster": 11,
+   "prob": 0.006,
+   "truth": "normal"
+  },
+  {
+   "cluster": 12,
+   "prob": 0.007,
+   "truth": "normal"
+  },
+  {
+   "cluster": 13,
+   "prob": 0.006,
+   "truth": "normal"
+  },
+  {
+   "cluster": 14,
+   "prob": 0.865,
+   "truth": "cyclone"
+  },
+  {
+   "cluster": 15,
+   "prob": 0.006,
+   "truth": "normal"
+  },
+  {
+   "cluster": 16,
+   "prob": 0.004,
+   "truth": "normal"
+  },
+  {
+   "cluster": 17,
+   "prob": 0.054,
+   "truth": "bandh"
+  },
+  {
+   "cluster": 18,
+   "prob": 0.007,
+   "truth": "normal"
+  },
+  {
+   "cluster": 19,
+   "prob": 0.005,
+   "truth": "normal"
+  },
+  {
+   "cluster": 20,
+   "prob": 0.006,
+   "truth": "normal"
+  },
+  {
+   "cluster": 21,
+   "prob": 0.007,
+   "truth": "normal"
+  },
+  {
+   "cluster": 22,
+   "prob": 0.007,
+   "truth": "normal"
+  },
+  {
+   "cluster": 23,
+   "prob": 0.005,
+   "truth": "normal"
+  }
+ ],
+ "eligible": 38,
+ "total": 40,
+ "early": {
+  "pause_collection_contact": 38,
+  "fee_waiver_offer": 38,
+  "soundbox_message": 38,
+  "none": 2
+ },
+ "declared": {
+  "pause_collection_contact": 38,
+  "restructure_offer": 38,
+  "soundbox_message": 38,
+  "none": 2
+ },
+ "approved": {
+  "merchant": "M14-000",
+  "kind": "restructure_offer",
+  "approver": "credit_manager:asha",
+  "status": "executed"
+ },
+ "windows": {
+  "declaration": "2026-12-09",
+  "invoke_by": "2027-01-23",
+  "implement_by": "2027-04-23"
+ },
+ "eval": {
+  "note": "SYNTHETIC DATA. Held-out seeds with milder calamities than training.",
+  "cluster_days": 12960,
+  "calamity_cluster_days": 409,
+  "non_calamity_cluster_days": 12551,
+  "learned": {
+   "precision": 0.83,
+   "recall": 0.966,
+   "false_alarms": 81,
+   "tp": 395,
+   "fn": 14
+  },
+  "rule_on_forecast_residuals": {
+   "precision": 0.836,
+   "recall": 0.87,
+   "false_alarms": 70,
+   "tp": 356,
+   "fn": 53
+  },
+  "naive_no_forecast_baseline": {
+   "precision": 0.701,
+   "recall": 0.269,
+   "false_alarms": 47,
+   "tp": 110,
+   "fn": 299
+  },
+  "false_alarms_by_confuser": {
+   "festival": {
+    "learned": 1,
+    "rule": 0,
+    "naive": 0,
+    "days": 114
+   },
+   "bandh": {
+    "learned": 6,
+    "rule": 1,
+    "naive": 1,
+    "days": 93
+   },
+   "outage": {
+    "learned": 73,
+    "rule": 68,
+    "naive": 46,
+    "days": 81
+   },
+   "device_batch": {
+    "learned": 1,
+    "rule": 1,
+    "naive": 0,
+    "days": 181
+   },
+   "normal": {
+    "learned": 0,
+    "rule": 0,
+    "naive": 0,
+    "days": 12082
+   }
+  },
+  "learned_without_public_alert_feed": {
+   "precision": 0.837,
+   "recall": 0.954,
+   "false_alarms": 76,
+   "tp": 390,
+   "fn": 19
+  },
+  "false_alarm_ratio_naive_over_learned": 0.58,
+  "per_seed": [
+   {
+    "seed": 100,
+    "precision": 0.813,
+    "recall": 0.984,
+    "false_alarms": 14,
+    "tp": 61,
+    "fn": 1
+   },
+   {
+    "seed": 101,
+    "precision": 0.777,
+    "recall": 0.973,
+    "false_alarms": 21,
+    "tp": 73,
+    "fn": 2
+   },
+   {
+    "seed": 102,
+    "precision": 0.877,
+    "recall": 0.934,
+    "false_alarms": 8,
+    "tp": 57,
+    "fn": 4
+   },
+   {
+    "seed": 103,
+    "precision": 0.865,
+    "recall": 0.985,
+    "false_alarms": 10,
+    "tp": 64,
+    "fn": 1
+   },
+   {
+    "seed": 104,
+    "precision": 0.87,
+    "recall": 0.985,
+    "false_alarms": 10,
+    "tp": 67,
+    "fn": 1
+   },
+   {
+    "seed": 105,
+    "precision": 0.802,
+    "recall": 0.936,
+    "false_alarms": 18,
+    "tp": 73,
+    "fn": 5
+   }
+  ],
+  "events_seed100": {
+   "calamity_events": 18,
+   "detected": 18,
+   "mean_delay_days": 0.0
+  },
+  "assumed_declaration_lag_days": 7,
+  "lead_time_days_vs_declaration": 7.0
+ }
+}

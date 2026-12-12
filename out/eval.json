@@ -1,0 +1,124 @@
+{
+  "note": "SYNTHETIC DATA. Held-out seeds with milder calamities than training.",
+  "cluster_days": 12960,
+  "calamity_cluster_days": 409,
+  "non_calamity_cluster_days": 12551,
+  "learned": {
+    "precision": 0.83,
+    "recall": 0.966,
+    "false_alarms": 81,
+    "tp": 395,
+    "fn": 14
+  },
+  "rule_on_forecast_residuals": {
+    "precision": 0.836,
+    "recall": 0.87,
+    "false_alarms": 70,
+    "tp": 356,
+    "fn": 53
+  },
+  "naive_no_forecast_baseline": {
+    "precision": 0.701,
+    "recall": 0.269,
+    "false_alarms": 47,
+    "tp": 110,
+    "fn": 299
+  },
+  "false_alarms_by_confuser": {
+    "festival": {
+      "learned": 1,
+      "rule": 0,
+      "naive": 0,
+      "days": 114
+    },
+    "bandh": {
+      "learned": 6,
+      "rule": 1,
+      "naive": 1,
+      "days": 93
+    },
+    "outage": {
+      "learned": 73,
+      "rule": 68,
+      "naive": 46,
+      "days": 81
+    },
+    "device_batch": {
+      "learned": 1,
+      "rule": 1,
+      "naive": 0,
+      "days": 181
+    },
+    "normal": {
+      "learned": 0,
+      "rule": 0,
+      "naive": 0,
+      "days": 12082
+    }
+  },
+  "learned_without_public_alert_feed": {
+    "precision": 0.837,
+    "recall": 0.954,
+    "false_alarms": 76,
+    "tp": 390,
+    "fn": 19
+  },
+  "false_alarm_ratio_naive_over_learned": 0.58,
+  "per_seed": [
+    {
+      "seed": 100,
+      "precision": 0.813,
+      "recall": 0.984,
+      "false_alarms": 14,
+      "tp": 61,
+      "fn": 1
+    },
+    {
+      "seed": 101,
+      "precision": 0.777,
+      "recall": 0.973,
+      "false_alarms": 21,
+      "tp": 73,
+      "fn": 2
+    },
+    {
+      "seed": 102,
+      "precision": 0.877,
+      "recall": 0.934,
+      "false_alarms": 8,
+      "tp": 57,
+      "fn": 4
+    },
+    {
+      "seed": 103,
+      "precision": 0.865,
+      "recall": 0.985,
+      "false_alarms": 10,
+      "tp": 64,
+      "fn": 1
+    },
+    {
+      "seed": 104,
+      "precision": 0.87,
+      "recall": 0.985,
+      "false_alarms": 10,
+      "tp": 67,
+      "fn": 1
+    },
+    {
+      "seed": 105,
+      "precision": 0.802,
+      "recall": 0.936,
+      "false_alarms": 18,
+      "tp": 73,
+      "fn": 5
+    }
+  ],
+  "events_seed100": {
+    "calamity_events": 18,
+    "detected": 18,
+    "mean_delay_days": 0.0
+  },
+  "assumed_declaration_lag_days": 7,
+  "lead_time_days_vs_declaration": 7.0
+}

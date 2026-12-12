@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahat demo</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14202b;--mut:#5b6b79;--line:#dfe5ea;--acc:#0b5fff;--bad:#c62828;--ok:#1b7f4b;--warn:#b26a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0f151b;--card:#18212a;--ink:#e8eef3;--mut:#9fb0bf;--line:#2a3743;--acc:#6aa2ff;--bad:#ff7b72;--ok:#4cc38a;--warn:#e3a008}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Noto Sans Devanagari",sans-serif}
+.ban{background:var(--bad);color:#fff;text-align:center;padding:6px 12px;font-weight:600;font-size:13px}
+header{padding:14px 20px 4px}h1{margin:0;font-size:22px}header p{margin:2px 0 0;color:var(--mut)}
+.wrap{padding:12px 20px 80px;max-width:1100px;margin:auto}
+.step{display:none}.step.on{display:block}
+.cap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:10px 14px;margin:10px 0;border-radius:6px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.card h3{margin:0 0 6px;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tile{border-radius:6px;padding:8px 2px;text-align:center;font-size:12px;border:2px solid transparent}
+.tile.sel{border-color:var(--ink);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:var(--line)}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:8px 20px;display:flex;gap:8px;align-items:center}
+button{font:inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.big{font-size:30px;font-weight:700}.sound{background:#101820;color:#9ff0c0;border-radius:10px;padding:14px;font-size:20px;line-height:1.5}
+svg text{fill:var(--mut);font-size:11px}
+</style></head><body>
+<div class="ban">SYNTHETIC DATA — method demo. Paytm's real Soundbox and payment telemetry is internal; Rahat is designed to run on it.</div>
+<header><h1>Rahat — credit that shows up when the shop goes dark</h1><p id="sub"></p></header>
+<div class="wrap">
+<div id="cap" class="cap"></div>
+
+<section class="step" data-t="1. A merchant's shop goes quiet">
+ <div class="grid"><div class="card" style="grid-column:1/-1"><h3>Merchant <span id="mid"></span>: payments vs her own seasonal expectation</h3><div id="c1"></div></div></div>
+</section>
+
+<section class="step" data-t="2. Is it just her? Check the cluster, then attribute the cause">
+ <div class="grid">
+  <div class="card"><h3>Cluster map on event day (24 clusters, shade = shock probability)</h3><div class="tiles" id="tiles"></div></div>
+  <div class="card"><h3>Why flagged</h3><div class="big" id="prob"></div><div id="why"></div><p style="color:var(--mut)">The model discounts national shifts (festival-like) and separates devices that are offline <i>but still receiving payments</i> (device fault) from offline shops that stopped trading.</p></div>
+  <div class="card" style="grid-column:1/-1"><h3>Cluster over time: median shortfall, offline share, shock probability</h3><div id="c2"></div></div>
+ </div>
+</section>
+
+<section class="step" data-t="3. Lender view: who is eligible, and which rules apply">
+ <div class="grid">
+  <div class="card"><h3>Eligible borrowers (Standard, not >30 days past due)</h3><div class="big" id="elig"></div><div style="color:var(--mut)">Skipped borrowers are shown with the reason, never silently dropped.</div></div>
+  <div class="card"><h3>Mode A — early warning (no government declaration yet)</h3><table id="early"></table><p style="color:var(--mut)">Contact pause and voluntary fee-only relief. No claim of legal entitlement.</p></div>
+  <div class="card"><h3>Mode B — after a declaration (Chapter VI-A path)</h3><table id="decl"></table><p id="win" style="color:var(--mut)"></p></div>
+ </div>
+</section>
+
+<section class="step" data-t="4. A human approves every money move">
+ <div class="grid"><div class="card"><h3>Approval queue</h3><table id="appr"></table><p>Release without approval raises an error; the wrong role cannot approve. Both are covered by unit tests.</p></div>
+ <div class="card"><h3>Lender-owned policy (configurable)</h3><pre id="pol" style="margin:0;white-space:pre-wrap"></pre></div></div>
+</section>
+
+<section class="step" data-t="5. The merchant hears it on her Soundbox, in her language">
+ <div class="grid"><div class="card"><h3>Soundbox voice message (Hindi)</h3><div class="sound">आपके इलाके में आपदा का असर दिखा है। आपकी किस्त पर कॉल रोक दी गई है। राहत के बारे में जल्द बताया जाएगा।</div></div>
+ <div class="card"><h3>English</h3><div class="sound" style="font-size:17px">We see a disaster impact in your area. Recovery calls on your instalment are paused. We'll tell you about relief options soon.</div><p style="color:var(--mut)">Restart micro-credit is offered only after payments recover toward her baseline.</p></div></div>
+</section>
+
+<section class="step" data-t="6. Honest numbers (held-out synthetic seeds, milder calamities than training)">
+ <div class="grid"><div class="card" style="grid-column:1/-1"><h3>Calamity cluster-days: detector comparison</h3><table id="ev"></table></div>
+ <div class="card" style="grid-column:1/-1"><h3>Where the false alarms come from</h3><table id="conf"></table><p style="color:var(--mut)" id="limit"></p></div></div>
+</section>
+</div>
+<div class="nav"><button id="prev">◀ Prev</button><button id="next">Next ▶</button><span id="pos" style="color:var(--mut)"></span></div>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+$('sub').textContent=`Event: ${D.event.kind} in cluster ${String(D.cluster).padStart(2,'0')} (synthetic), day ${D.day}`;
+$('mid').textContent=`M${String(D.cluster).padStart(2,'0')}-${String(D.merchant).padStart(3,'0')}`;
+function line(el,series,keys,opts){const W=1000,H=220,P=36;const xs=series.map(s=>s.day);const x0=Math.min(...xs),x1=Math.max(...xs);
+ const ymax=Math.max(...series.flatMap(s=>keys.map(k=>s[k.k])))*1.1||1;const X=d=>P+(d-x0)/(x1-x0)*(W-2*P),Y=v=>H-P-(v/ymax)*(H-2*P);
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+ for(let i=0;i<=4;i++){const v=ymax*i/4;g+=`<line x1="${P}" x2="${W-P}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="4" y="${Y(v)+4}">${v.toFixed(opts.dec||0)}</text>`}
+ keys.forEach(k=>{g+=`<polyline fill="none" stroke="${k.c}" stroke-width="2.5" ${k.dash?'stroke-dasharray="6 4"':''} points="${series.map(s=>X(s.day)+','+Y(s[k.k])).join(' ')}"/>`});
+ if(opts.mark!==undefined)g+=`<line x1="${X(opts.mark)}" x2="${X(opts.mark)}" y1="${P/2}" y2="${H-P}" stroke="var(--bad)" stroke-dasharray="3 3"/><text x="${X(opts.mark)+4}" y="${P/2+8}" style="fill:var(--bad)">shock starts</text>`;
+ (opts.off||[]).forEach(d=>{g+=`<rect x="${X(d)-3}" y="${H-P+6}" width="6" height="8" fill="var(--bad)"/>`});
+ g+=keys.map((k,i)=>`<text x="${P+i*190}" y="${H-4}" style="fill:${k.c}">■ ${k.n}</text>`).join('')+`</svg>`;el.innerHTML=g}
+line($('c1'),D.series,[{k:'actual',c:'#c62828',n:'actual payments/day'},{k:'expected',c:'#0b5fff',n:'her seasonal expectation',dash:1}],{mark:D.day,off:D.series.filter(s=>s.offline).map(s=>s.day)});
+line($('c2'),D.cluster_series,[{k:'drop',c:'#c62828',n:'median shortfall'},{k:'offline',c:'#b26a00',n:'offline share'},{k:'prob',c:'#0b5fff',n:'shock probability'}],{mark:D.day,dec:2});
+$('tiles').innerHTML=D.grid.map(g=>{const a=Math.min(1,g.prob);return `<div class="tile ${g.cluster===D.cluster?'sel':''}" style="background:rgba(198,40,40,${(0.08+a*.8).toFixed(2)});color:${a>.5?'#fff':'inherit'}">${String(g.cluster).padStart(2,'0')}<br>${(g.prob*100).toFixed(0)}%</div>`}).join('');
+$('prob').textContent=(D.probability*100).toFixed(0)+'% calamity pattern';
+$('why').innerHTML=D.explanation.map(e=>`<div>${e[1]>0?'<span class="bad">▲</span>':'<span class="ok">▼</span>'} ${e[0]} <span class="pill">${e[1].toFixed(2)}</span></div>`).join('')+`<div style="margin-top:6px;color:var(--mut)">raw: shortfall ${(D.features.drop*100).toFixed(0)}%, offline ${(D.features.offline*100).toFixed(0)}%, local excess ${(D.features.local*100).toFixed(0)}%</div>`;
+$('elig').textContent=`${D.eligible} of ${D.total}`;
+const rows=o=>Object.entries(o).map(([k,v])=>`<tr><td>${k.replace(/_/g,' ')}</td><td>${v}</td></tr>`).join('');
+$('early').innerHTML=rows(D.early);$('decl').innerHTML=rows(D.declared);
+$('win').textContent=`Declaration ${D.windows.declaration}: invoke by ${D.windows.invoke_by} (45 days), implement by ${D.windows.implement_by} (135 days). Borrower may opt out.`;
+$('appr').innerHTML=`<tr><th>Borrower</th><th>Action</th><th>Approver</th><th>Status</th></tr><tr><td>${D.approved.merchant}</td><td>${D.approved.kind.replace(/_/g,' ')}</td><td>${D.approved.approver}</td><td class="ok">${D.approved.status}</td></tr>`;
+$('pol').textContent=`pause_contact_early_warning: true\nfee_waiver_early_warning: true (fee-only, voluntary)\nrestructure_requires_declaration: true\napprover_roles: credit_manager, collections_head\nmoney moves: named human approval + audit log`;
+const E=D.eval,pc=v=>(v*100).toFixed(1)+'%';
+$('ev').innerHTML=`<tr><th>Detector</th><th>Precision</th><th>Recall</th><th>False alarms</th></tr>`+
+[['No AI: raw drop vs yesterday',E.naive_no_forecast_baseline],['Fixed rule on seasonal-forecast residuals',E.rule_on_forecast_residuals],['Rahat learned detector',E.learned],['Rahat, public alert feed removed',E.learned_without_public_alert_feed]].map(r=>`<tr><td>${r[0]}</td><td>${pc(r[1].precision)}</td><td>${pc(r[1].recall)}</td><td>${r[1].false_alarms}</td></tr>`).join('');
+const C=E.false_alarms_by_confuser;
+$('conf').innerHTML=`<tr><th>Look-alike event</th><th>Cluster-days</th><th>Rahat false alarms</th><th>Fixed rule</th></tr>`+Object.entries(C).map(([k,v])=>`<tr><td>${k.replace('_',' ')}</td><td>${v.days}</td><td>${v.learned}</td><td>${v.rule}</td></tr>`).join('');
+$('limit').textContent=`Known limit: power/telecom outages look like calamities on day one (${C.outage.learned} of ${E.learned.false_alarms} false alarms). Mitigations: early-warning mode only changes contact, money moves need a human. The public alert feed added no measurable gain in this simulation.`;
+const steps=[...document.querySelectorAll('.step')];let i=0;
+const caps=['A shop that normally trades steadily stops. Her Soundbox goes offline at the same moment her payments collapse.','One shop is not a disaster. Rahat checks her cluster against national movement and attributes the cause, with a visible reason.','The lender sees exactly who is eligible under the 30-day rule and what each legal mode allows.','Nothing moves money until a named human approves. Every step is audited.','The merchant is told in her own language. Restart credit waits until payments recover.','We show where the detector fails, not only where it works.'];
+function show(n){i=(n+steps.length)%steps.length;steps.forEach((s,j)=>s.classList.toggle('on',j===i));$('cap').innerHTML=`<b>${steps[i].dataset.t}</b><br>${caps[i]}`;$('pos').textContent=`${i+1}/${steps.length}`}
+$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+show(0);if(location.search.includes('auto'))setInterval(()=>{if(i<steps.length-1)show(i+1)},+(new URLSearchParams(location.search).get('ms')||9000));
+</script></body></html>
