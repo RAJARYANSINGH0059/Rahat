@@ -1,5 +1,7 @@
 # Rahat: credit that shows up when the shop goes dark
 
+**Live demo:** https://rahat-six.vercel.app  |  API docs: https://rahat-six.vercel.app/docs  (synthetic data)
+
 > **All data in this repo is synthetic.** Paytm's real Soundbox heartbeat and UPI telemetry is internal.
 > Rahat is a *method* built to run on that telemetry. Nothing below says anything about real-world accuracy.
 
