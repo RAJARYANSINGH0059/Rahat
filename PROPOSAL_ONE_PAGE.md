@@ -9,4 +9,4 @@
 7. **First pilot (30-60 days):** shadow mode on one lender's book in one district; one metric: wrongful collection contacts avoided vs the lender's complaint log.
 8. **What we need:** a lender partner, anonymised cluster-level payment data, and a compliance reviewer.
 
-**Evidence so far (synthetic, held-out seeds):** 96.7% of calamity events flagged (naive no-AI 88.4%); wrongly paused non-calamity contacts 19.8% (naive 25.2%). Outages are the main failure. Repo: 74 tests, `python -m rahat.preflight`.
+**Evidence so far (synthetic, held-out seeds):** 96.7% of calamity events flagged (naive no-AI 88.4%); wrongly paused non-calamity contacts 19.8% (naive 25.2%). Outages are the main failure. Repo: 91 tests, `python -m rahat.preflight`.

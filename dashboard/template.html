@@ -23,7 +23,7 @@ button{font:inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--li
 svg text{fill:var(--mut);font-size:11px}
 </style></head><body>
 <div class="ban">SYNTHETIC DATA — method demo. Paytm's real Soundbox and payment telemetry is internal; Rahat is designed to run on it.</div>
-<header><h1>Rahat — credit that shows up when the shop goes dark</h1><p id="sub"></p></header>
+<header><div id="apilinks" style="float:right;font-size:13px"></div><h1>Rahat — credit that shows up when the shop goes dark</h1><p id="sub"></p></header>
 <div class="wrap">
 <div id="cap" class="cap"></div>
 
@@ -81,6 +81,7 @@ svg text{fill:var(--mut);font-size:11px}
 <div class="nav"><button id="prev">&#9664; Prev</button><button id="next">Next &#9654;</button><span id="pos" style="color:var(--mut)"></span></div>
 <script>
 const D=__DATA__;const E=D.eval;
+if(location.protocol.startsWith('http'))document.getElementById('apilinks').innerHTML='<a href="/docs">API docs</a> · <a href="/health">health</a> · <a href="https://github.com/RAJARYANSINGH0059/Rahat">GitHub</a>';
 const $=id=>document.getElementById(id);const pc=v=>(v*100).toFixed(1)+'%';
 const mid=`M${String(D.cluster).padStart(2,'0')}-${String(D.merchant).padStart(3,'0')}`;
 $('sub').textContent=`Synthetic example: ${D.scenarios.calamity.kind} in cluster ${String(D.cluster).padStart(2,'0')}, day ${D.day}`;$('mid').textContent=mid;

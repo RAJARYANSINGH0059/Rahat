@@ -192,13 +192,13 @@ def test_api_detect_normal_day_not_flagged():
 def test_api_plan_and_approve_flow():
     plan = client.post("/plan", json=dict(declared=True, borrowers=[dict(merchant_id="m1", days_past_due=3)])).json()["actions"]
     money = [a for a in plan if a["money_move"]][0]
-    bad = client.post("/approve", json=dict(action_id=money["action_id"], approver="intern:x"))
+    bad = client.post("/approve", json=dict(action_token=money["action_token"], approver="intern:x"))
     assert bad.status_code == 403
-    ok = client.post("/approve", json=dict(action_id=money["action_id"], approver="credit_manager:asha"))
+    ok = client.post("/approve", json=dict(action_token=money["action_token"], approver="credit_manager:asha"))
     assert ok.status_code == 200 and ok.json()["status"] == "executed"
 
-def test_api_unknown_action_404():
-    assert client.post("/approve", json=dict(action_id="nope", approver="credit_manager:a")).status_code == 404
+def test_api_bad_token_400():
+    assert client.post("/approve", json=dict(action_token="nope", approver="credit_manager:a")).status_code == 400
 
 def test_api_windows():
     r = client.get("/windows/2026-12-01").json()

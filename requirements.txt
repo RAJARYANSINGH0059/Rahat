@@ -1,5 +1,2 @@
-numpy
-pytest
-fastapi
-httpx
-uvicorn
+fastapi>=0.110
+numpy>=1.26

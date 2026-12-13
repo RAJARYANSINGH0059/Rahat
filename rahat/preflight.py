@@ -17,6 +17,9 @@ step("dashboard shows synthetic banner", "SYNTHETIC DATA" in html)
 step("dashboard has no unreplaced placeholder", "__DATA__" not in html)
 audio = list((root / "dashboard/audio").glob("*.wav")) if (root / "dashboard/audio").exists() else []
 step("Hindi audio rendered (optional)", True, f"{len(audio)} wav file(s); render with Sarvam key via python -m rahat.voice")
+r = run(sys.executable, "-m", "rahat.export_model"); step("frozen model regenerates", r.returncode == 0, r.stderr[-200:])
+r = run(sys.executable, "build_demo.py"); step("dashboard rebuilds after model export", r.returncode == 0)
+import importlib; step("embedded dashboard + model modules present", (root/"rahat/_dashboard.py").exists() and (root/"rahat/_model_data.py").exists())
 r = run(sys.executable, "-m", "pytest", "-q", "tests"); step("tests pass", r.returncode == 0, r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "")
 from rahat import consent as _c
 step("consent classifier sane", [_c.classify(x) for x in ("हाँ ठीक है","nahi chahiye","kitna lagega?")]==["consent","decline","human_review"])

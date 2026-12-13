@@ -31,7 +31,7 @@ rahat/evaluate.py   train seeds 0-5, threshold tuned on validation seeds 50-53, 
 rahat/voice.py      Sarvam Bulbul TTS hook with offline replay cache (NOT tested live)
 rahat/api.py        FastAPI: /detect /plan /approve /windows
 build_demo.py       builds dashboard/index.html;  scripts/preflight.py checks everything before a demo
-tests/              74 tests
+tests/              91 tests
 ```
 
 ## Run
@@ -99,3 +99,13 @@ MIT licensed.
 - Dashboard step 6: Soundbox offer with browser hi-IN speech and a live reply classifier.
 - `JUDGE_PITCH.md` (3-minute script, hard questions, never-claim list), `STATUS.md` (real vs simulated), `PROPOSAL_ONE_PAGE.md`, `CASE_STUDY.md`.
 - `python -m rahat.preflight` runs everything before a demo.
+
+
+## Deploy (production-ready, stateless)
+**Vercel (zero-config FastAPI):** import the repo, leave defaults (entrypoint is set in `pyproject.toml`), add env `RAHAT_SECRET`, deploy. Then:
+`python scripts/smoke.py https://YOUR-APP.vercel.app` (dashboard, headers, detect, plan, consent loop; exit 0 = healthy).
+**Docker:** `docker build -t rahat . && docker run -p 8000:8000 -e RAHAT_SECRET=... rahat`.
+**Local:** `pip install -r requirements-dev.txt && uvicorn rahat.api:app --port 8000` (dashboard at `/`, API docs at `/docs`).
+
+Design for serverless: model weights are frozen (`rahat/model.json`, `rahat/_model_data.py`), the dashboard is also embedded (`rahat/_dashboard.py`), and plan/case state travels in signed tokens, so any instance can serve any request. Regenerate after changing the detector: `python -m rahat.preflight` (exports model, rebuilds dashboard, runs all tests).
+See `SECURITY.md`, `STATUS.md` (real vs simulated), `JUDGE_PITCH.md`.

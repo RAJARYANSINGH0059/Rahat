@@ -8,7 +8,7 @@
 | Contact-pause outcome | **Proxy**: a merchant counts as "contacted" when payments < 50% of her own expectation. Not real collections data. |
 | Policy engine (eligibility, 45/135-day windows, approval) | Real logic; rules read from public summaries of RBI Ch. VI-A (effective 1 Jul 2026). **Verify against the RBI text.** |
 | Approval gate | Real: release raises PermissionError without a named approver. |
-| Merchant consent classifier | Real, deterministic, tested (74 tests incl. JS parity). Word lists are hand-written; not validated on real merchant replies. |
+| Merchant consent classifier | Real, deterministic, tested (91 tests incl. JS parity). Word lists are hand-written; not validated on real merchant replies. |
 | API (FastAPI) | Real, runs locally; synthetic-trained model. |
 | Telegram / Slack hooks | Code + unit tests with a fake sender. **Not tested live.** Default is log-only. |
 | Sarvam Hindi TTS | Code follows the documented API. **Never run live** (no key). Dashboard uses browser speech or pre-rendered audio if you supply it. |

@@ -11,12 +11,12 @@ def test_classify(t, exp): assert C.classify(t) == exp
 
 def test_state_machine_consent_then_execute():
     c = C.open_case("M1", "restart_microcredit_offer"); C.receive_reply(c, "haan"); assert c.state == "consented"
-    C.execute(c, "credit_manager"); assert c.state == "executed"
+    C.execute(c, "credit_manager:asha"); assert c.state == "executed"
 
 def test_no_execute_without_consent():
     for reply in ("nahi", "kitna?"):
         c = C.open_case("M1", "x"); C.receive_reply(c, reply)
-        with pytest.raises(PermissionError): C.execute(c, "credit_manager")
+        with pytest.raises(PermissionError): C.execute(c, "credit_manager:asha")
 
 def test_no_execute_without_approver():
     c = C.open_case("M1", "x"); C.receive_reply(c, "yes")
@@ -63,8 +63,9 @@ def test_api_flow(tmp_path, monkeypatch):
     from rahat import api
     monkeypatch.setattr(CH, "OUTBOX", tmp_path/"o.jsonl")
     cl = TestClient(api.app)
-    cid = cl.post("/merchant/offer", json={"merchant_id":"M9"}).json()["case_id"]
-    assert cl.post("/merchant/execute", json={"case_id":cid,"approver":"credit_manager"}).status_code == 403
-    assert cl.post("/merchant/reply", json={"case_id":cid,"text":"haan"}).json()["state"] == "consented"
-    assert cl.post("/merchant/execute", json={"case_id":cid,"approver":"credit_manager"}).json()["state"] == "executed"
-    assert cl.post("/merchant/reply", json={"case_id":"zz","text":"x"}).status_code == 404
+    tok = cl.post("/merchant/offer", json={"merchant_id":"M9"}).json()["case_token"]
+    assert cl.post("/merchant/execute", json={"case_token":tok,"approver":"credit_manager:asha"}).status_code == 403
+    r = cl.post("/merchant/reply", json={"case_token":tok,"text":"haan"}).json(); assert r["state"] == "consented"
+    assert cl.post("/merchant/execute", json={"case_token":r["case_token"],"approver":"intern:x"}).status_code == 403
+    assert cl.post("/merchant/execute", json={"case_token":r["case_token"],"approver":"credit_manager:asha"}).json()["state"] == "executed"
+    assert cl.post("/merchant/reply", json={"case_token":"zz","text":"x"}).status_code == 400

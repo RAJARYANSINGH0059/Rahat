@@ -96,11 +96,11 @@ def human_resolve(c: Case, decision: str, who: str):
     return c
 
 
-def execute(c: Case, approver: str, roles_ok=True):
-    """Money-affecting offers run only with consent AND a named approver."""
+def execute(c: Case, approver: str, roles=("credit_manager", "collections_head")):
+    """Money-affecting offers run only with consent AND a named approver in an allowed role ('role:name')."""
     if c.state != "consented":
         raise PermissionError(f"no consent (state={c.state}); nothing executed")
-    if not approver or not roles_ok:
+    if not approver or approver.split(":")[0] not in roles:
         raise PermissionError("named authorised approver required")
     c.approver = approver
     c.state = "executed"

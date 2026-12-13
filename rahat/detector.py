@@ -107,3 +107,15 @@ class ShockModel:
         contrib = F * self.w
         order = np.argsort(-np.abs(contrib))[:4]
         return [(names[i], float(contrib[i])) for i in order if names[i] != "bias"]
+
+
+def model_to_dict(m):
+    return dict(w=[float(x) for x in m.w], mu=[float(x) for x in m.mu], sd=[float(x) for x in m.sd], t=float(m.t), features=list(FEATURES))
+
+
+def model_from_dict(d):
+    if list(d["features"]) != list(FEATURES):
+        raise ValueError("model/feature mismatch: retrain with python -m rahat.export_model")
+    m = ShockModel()
+    m.w, m.mu, m.sd, m.t = np.array(d["w"]), np.array(d["mu"]), np.array(d["sd"]), float(d["t"])
+    return m
